@@ -3,23 +3,27 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NEXUS Widgets</title>
+<title>NEXUS Widgets & Icons</title>
 <style>
   :root { --bg: #ffffff; --ink: #222; --muted: #666; --card: #f6f6f8; --border: #e4e4ea; }
   @media (prefers-color-scheme: dark) {
     :root { --bg: #191919; --ink: #eee; --muted: #999; --card: #222; --border: #333; }
   }
-  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 32px; max-width: 680px; margin: 0 auto; line-height: 1.5; }
+  body { background: var(--bg); color: var(--ink); font-family: -apple-system, BlinkMacSystemFont, "Inter", sans-serif; padding: 32px; max-width: 760px; margin: 0 auto; line-height: 1.5; }
   h1 { font-size: 20px; margin-bottom: 6px; }
+  h2 { font-size: 15px; margin: 26px 0 12px; }
   p { font-size: 13.5px; color: var(--muted); margin-bottom: 18px; }
   ul { list-style: none; padding: 0; display: grid; gap: 10px; }
   li { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 12px 16px; }
   a { color: inherit; text-decoration: none; font-weight: 600; font-size: 14px; }
   small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 10px; }
+  .ic { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 10px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+  .ic span { font-size: 11px; color: var(--muted); }
 </style>
 </head>
 <body>
-  <h1>NEXUS Aesthetic Widgets</h1>
+  <h1>NEXUS Aesthetic Widgets &amp; Icons</h1>
   <p>Templates estáticos sem dados pessoais embarcados. Os valores são passados apenas via <code>#hash</code> no embed do Notion.</p>
   <ul>
     <li><a href="./dashboard-hero.html">dashboard-hero.html</a><small>Saudação ao vivo, relógio, citação, progresso do tempo e contagem regressiva</small></li>
@@ -27,20 +31,47 @@
     <li><a href="./life-saude.html">life-saude.html</a><small>Anel de água + médias 7d de sono, passos e energia ativa</small></li>
     <li><a href="./education-kpi.html">education-kpi.html</a><small>Anel de aulas do mês + KPIs operacionais</small></li>
     <li><a href="./library-reading.html">library-reading.html</a><small>Anel de meta anual de leitura + volume/ritmo 7d + livros em andamento</small></li>
-    <li><a href="./finance-pulse.html">finance-pulse.html</a><small>Resumo mensal financeiro (Receitas × Despesas, contas e recorrentes) com botão de privacidade</small></li>
-    <li><a href="./physics-pulse.html">physics-pulse.html</a><small>Painel do laboratório Physics Rebuild (Atlas, sessões, lacunas, flashcards e próxima possibilidade)</small></li>
+    <li><a href="./finance-pulse.html">finance-pulse.html</a><small>Resumo mensal financeiro com botão de privacidade</small></li>
+    <li><a href="./physics-pulse.html">physics-pulse.html</a><small>Painel do laboratório Physics Rebuild</small></li>
     <li><a href="./neuro-hero.html">neuro-hero.html</a><small>Header editorial coral do NEXUS NEUROLEARNING</small></li>
   </ul>
-  <h2 style="font-size:15px;margin:24px 0 10px;">Ícones SVG (Paleta NEXUS)</h2>
-  <div style="display:flex;flex-wrap:wrap;gap:12px;">
-    <img src="./icon-dashboard.svg" alt="Dashboard" width="48" height="48" title="NEXUS DASHBOARD" />
-    <img src="./icon-education.svg" alt="Education" width="48" height="48" title="NEXUS EDUCATION" />
-    <img src="./icon-life.svg" alt="Life" width="48" height="48" title="NEXUS LIFE" />
-    <img src="./icon-library.svg" alt="Library" width="48" height="48" title="NEXUS LIBRARY" />
-    <img src="./icon-finance.svg" alt="Finance" width="48" height="48" title="NEXUS FINANCE" />
-    <img src="./icon-neurolearning.svg" alt="Neurolearning" width="48" height="48" title="NEXUS NEUROLEARNING" />
-    <img src="./icon-physics.svg" alt="Physics" width="48" height="48" title="PHYSICS REBUILD" />
-    <img src="./icon-diary.svg" alt="Diário" width="48" height="48" title="Diário" />
+  <h2>Ícones SVG (35 · Paleta NEXUS)</h2>
+  <div class="icons">
+    <div class="ic"><img src="./icon-dashboard.svg" width="44" height="44" /><span>dashboard</span></div>
+    <div class="ic"><img src="./icon-education.svg" width="44" height="44" /><span>education</span></div>
+    <div class="ic"><img src="./icon-life.svg" width="44" height="44" /><span>life</span></div>
+    <div class="ic"><img src="./icon-library.svg" width="44" height="44" /><span>library</span></div>
+    <div class="ic"><img src="./icon-finance.svg" width="44" height="44" /><span>finance</span></div>
+    <div class="ic"><img src="./icon-neurolearning.svg" width="44" height="44" /><span>neurolearning</span></div>
+    <div class="ic"><img src="./icon-physics.svg" width="44" height="44" /><span>physics</span></div>
+    <div class="ic"><img src="./icon-diary.svg" width="44" height="44" /><span>diary</span></div>
+    <div class="ic"><img src="./icon-today.svg" width="44" height="44" /><span>today</span></div>
+    <div class="ic"><img src="./icon-week.svg" width="44" height="44" /><span>week</span></div>
+    <div class="ic"><img src="./icon-private.svg" width="44" height="44" /><span>private</span></div>
+    <div class="ic"><img src="./icon-reschedule.svg" width="44" height="44" /><span>reschedule</span></div>
+    <div class="ic"><img src="./icon-school.svg" width="44" height="44" /><span>school</span></div>
+    <div class="ic"><img src="./icon-attendance.svg" width="44" height="44" /><span>attendance</span></div>
+    <div class="ic"><img src="./icon-gradebook.svg" width="44" height="44" /><span>gradebook</span></div>
+    <div class="ic"><img src="./icon-projects.svg" width="44" height="44" /><span>projects</span></div>
+    <div class="ic"><img src="./icon-vault.svg" width="44" height="44" /><span>vault</span></div>
+    <div class="ic"><img src="./icon-archive.svg" width="44" height="44" /><span>archive</span></div>
+    <div class="ic"><img src="./icon-academy.svg" width="44" height="44" /><span>academy</span></div>
+    <div class="ic"><img src="./icon-kivoa.svg" width="44" height="44" /><span>kivoa</span></div>
+    <div class="ic"><img src="./icon-aba.svg" width="44" height="44" /><span>aba</span></div>
+    <div class="ic"><img src="./icon-core.svg" width="44" height="44" /><span>core</span></div>
+    <div class="ic"><img src="./icon-books.svg" width="44" height="44" /><span>books</span></div>
+    <div class="ic"><img src="./icon-genres.svg" width="44" height="44" /><span>genres</span></div>
+    <div class="ic"><img src="./icon-authors.svg" width="44" height="44" /><span>authors</span></div>
+    <div class="ic"><img src="./icon-notes.svg" width="44" height="44" /><span>notes</span></div>
+    <div class="ic"><img src="./icon-reading-log.svg" width="44" height="44" /><span>reading-log</span></div>
+    <div class="ic"><img src="./icon-health.svg" width="44" height="44" /><span>health</span></div>
+    <div class="ic"><img src="./icon-bank.svg" width="44" height="44" /><span>bank</span></div>
+    <div class="ic"><img src="./icon-recurring.svg" width="44" height="44" /><span>recurring</span></div>
+    <div class="ic"><img src="./icon-atlas.svg" width="44" height="44" /><span>atlas</span></div>
+    <div class="ic"><img src="./icon-lab-log.svg" width="44" height="44" /><span>lab-log</span></div>
+    <div class="ic"><img src="./icon-gaps.svg" width="44" height="44" /><span>gaps</span></div>
+    <div class="ic"><img src="./icon-flashcards.svg" width="44" height="44" /><span>flashcards</span></div>
+    <div class="ic"><img src="./icon-protocol.svg" width="44" height="44" /><span>protocol</span></div>
   </div>
 </body>
 </html>

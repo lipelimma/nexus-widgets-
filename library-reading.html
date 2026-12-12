@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS LIBRARY — Leitura & Metas</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+
+    --goal-bg: #f4f1fa; --goal-border: #e3dcf3; --goal-ink: #372859; --goal-muted: #746496;
+    --goal-track: #e3dbf4; --goal-ring: #947bd3; --goal-pill-bg: #ffffff;
+
+    --vol-bg: #eef5fc; --vol-border: #d7e7f7; --vol-ink: #223b54; --vol-muted: #5d7a96;
+    --vol-dot: #5a9ee6;
+
+    --pace-bg: #eef7f2; --pace-border: #d5ebdf; --pace-ink: #224433; --pace-muted: #597c6a;
+    --pace-dot: #4eab78; --pace-pill-bg: #ffffff;
+
+    --cur-bg: #fdf6ee; --cur-border: #f3e2cc; --cur-ink: #543b1e; --cur-muted: #8c704c;
+    --cur-track: #f2e4d0;
+    --b1: #947bd3; --b2: #5a9ee6; --b3: #4eab78; --b4: #d9a036;
+
+    --footer: #8e969e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+
+      --goal-bg: #231f2e; --goal-border: #362e49; --goal-ink: #efe9fc; --goal-muted: #aea0cc;
+      --goal-track: #342c47; --goal-ring: #b29ce8; --goal-pill-bg: #1b1724;
+
+      --vol-bg: #1c2530; --vol-border: #2a394a; --vol-ink: #e4f0fc; --vol-muted: #91aec9;
+      --vol-dot: #6db3f2;
+
+      --pace-bg: #1d2922; --pace-border: #2b3f33; --pace-ink: #e4f5eb; --pace-muted: #93b5a1;
+      --pace-dot: #6ac490; --pace-pill-bg: #16201a;
+
+      --cur-bg: #2b241b; --cur-border: #443828; --cur-ink: #faf0e1; --cur-muted: #c7b192;
+      --cur-track: #3f3426;
+      --b1: #b29ce8; --b2: #6db3f2; --b3: #6ac490; --b4: #e6b85c;
+
+      --footer: #787d82;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .shell { width: 100%; padding: 6px; display: flex; flex-direction: column; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 0.95fr 1.05fr 1.35fr; gap: 12px; align-items: stretch; }
+
+  .micro {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+
+  /* Ring card */
+  .goal-card {
+    background: var(--goal-bg); border: 1px solid var(--goal-border); border-radius: 18px;
+    padding: 15px 16px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .goal-card .micro { color: var(--goal-muted); }
+  .ring-wrap { position: relative; width: 124px; height: 124px; display: flex; align-items: center; justify-content: center; }
+  .ring-wrap svg { width: 124px; height: 124px; transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: var(--goal-track); stroke-width: 10; }
+  .ring-fill { fill: none; stroke: var(--goal-ring); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 0.5s ease; }
+  .ring-center { position: absolute; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .ring-val { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; color: var(--goal-ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .ring-goal { font-size: 11px; font-weight: 600; color: var(--goal-muted); }
+  .ring-pct { font-size: 10.5px; font-weight: 700; color: var(--goal-ring); margin-top: 2px; }
+  .goal-pill {
+    font-size: 11px; font-weight: 650; color: var(--goal-ink);
+    background: var(--goal-pill-bg); border: 1px solid var(--goal-border);
+    padding: 4px 11px; border-radius: 999px; white-space: nowrap;
+  }
+
+  /* Middle stats column */
+  .mid-col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+  .stat-card {
+    flex: 1; border-radius: 16px; padding: 13px 15px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .stat-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .stat-val-row { display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .stat-val { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .stat-unit { font-size: 12px; font-weight: 600; }
+  .stat-sub { font-size: 11px; font-weight: 500; }
+
+  .vol { background: var(--vol-bg); border: 1px solid var(--vol-border); color: var(--vol-ink); }
+  .vol .micro, .vol .stat-unit, .vol .stat-sub { color: var(--vol-muted); }
+  .vol .dot { background: var(--vol-dot); }
+
+  .pace { background: var(--pace-bg); border: 1px solid var(--pace-border); color: var(--pace-ink); }
+  .pace .micro, .pace .stat-unit, .pace .stat-sub { color: var(--pace-muted); }
+  .pace .dot { background: var(--pace-dot); }
+  .streak-pill {
+    font-size: 10.5px; font-weight: 700; color: var(--pace-ink);
+    background: var(--pace-pill-bg); border: 1px solid var(--pace-border);
+    padding: 2px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+
+  /* Currently reading card */
+  .cur-card {
+    background: var(--cur-bg); border: 1px solid var(--cur-border); border-radius: 18px;
+    padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    min-width: 0;
+  }
+  .cur-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .cur-card .micro { color: var(--cur-muted); }
+  .cur-count { font-size: 11px; font-weight: 650; color: var(--cur-muted); }
+  .book-list { display: flex; flex-direction: column; gap: 9px; flex: 1; justify-content: center; }
+  .book-item { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .book-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+  .book-name {
+    font-size: 12px; font-weight: 650; color: var(--cur-ink);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .book-meta { font-size: 10.5px; font-weight: 650; color: var(--cur-muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  .track { width: 100%; height: 6px; border-radius: 999px; background: var(--cur-track); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+  .fill.c0 { background: var(--b1); }
+  .fill.c1 { background: var(--b2); }
+  .fill.c2 { background: var(--b3); }
+  .fill.c3 { background: var(--b4); }
+  .empty-books { font-size: 12px; color: var(--cur-muted); font-style: italic; }
+
+  .footer {
+    display: flex; justify-content: space-between; align-items: center; gap: 12px;
+    font-size: 10.5px; color: var(--footer); padding: 0 6px;
+  }
+  .footer-quote { font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .footer-sync { white-space: nowrap; flex-shrink: 0; }
+
+  @media (max-width: 680px) {
+    .grid { grid-template-columns: 1fr; }
+    html, body { overflow: auto; }
+    .footer { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .footer-quote { white-space: normal; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="grid">
+    <!-- 1. Annual Goal Ring -->
+    <div class="goal-card">
+      <div class="micro" id="goal-title">📚 Meta · 2026</div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="54" />
+          <circle class="ring-fill" id="goal-ring" cx="60" cy="60" r="54" />
+        </svg>
+        <div class="ring-center">
+          <div class="ring-val" id="read-val">0</div>
+          <div class="ring-goal" id="goal-val">/ 0 livros</div>
+          <div class="ring-pct" id="goal-pct">0%</div>
+        </div>
+      </div>
+      <div class="goal-pill" id="goal-pill">Aguardando dados</div>
+    </div>
+
+    <!-- 2. Volume & Pace -->
+    <div class="mid-col">
+      <div class="stat-card vol">
+        <div class="stat-top"><span class="micro"><span class="dot"></span><span id="vol-title">Volume · 2026</span></span></div>
+        <div class="stat-val-row"><span class="stat-val" id="pages-year">0</span><span class="stat-unit">págs</span></div>
+        <div class="stat-sub" id="total-books">0 livros lidos no acervo</div>
+      </div>
+      <div class="stat-card pace">
+        <div class="stat-top">
+          <span class="micro"><span class="dot"></span>Ritmo · 7 dias</span>
+          <span class="streak-pill" id="days-pill">0/7 dias</span>
+        </div>
+        <div class="stat-val-row"><span class="stat-val" id="pages-7d">0</span><span class="stat-unit">págs</span></div>
+        <div class="stat-sub" id="pages-month">0 págs no mês</div>
+      </div>
+    </div>
+
+    <!-- 3. Currently Reading Bars -->
+    <div class="cur-card">
+      <div class="cur-head">
+        <span class="micro">🔖 Lendo Agora</span>
+        <span class="cur-count" id="cur-count">0 livros</span>
+      </div>
+      <div class="book-list" id="book-list">
+        <div class="empty-books">Nenhum livro em andamento</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer">
+    <span class="footer-quote" id="quote-line">“A reader lives a thousand lives before he dies.” — George R.R. Martin</span>
+    <span class="footer-sync" id="sync-label">Aguardando sincronização</span>
+  </div>
+</div>
+
+<script>
+  const CIRC = 2 * Math.PI * 54;
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+  function fmtInt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function num(p, k, fb) {
+    const v = Number(p.get(k));
+    return Number.isFinite(v) ? v : fb;
+  }
+  function render() {
+    const p = readParams();
+    const year = p.get('y') || String(new Date().getFullYear());
+    const readBooks = Math.max(0, Math.round(num(p, 'rb', 0)));
+    const goal = Math.max(0, Math.round(num(p, 'g', 0)));
+    const pagesYear = Math.max(0, Math.round(num(p, 'py', 0)));
+    const totalBooks = Math.max(0, Math.round(num(p, 'tb', 0)));
+    const pages7d = Math.max(0, Math.round(num(p, 'p7', 0)));
+    const days7d = Math.max(0, Math.min(7, Math.round(num(p, 'd7', 0))));
+    const pagesMonth = Math.max(0, Math.round(num(p, 'pm', 0)));
+    const monthLabel = p.get('ml') || 'mês';
+    const full = p.get('full') || '';
+    const customQuote = p.get('q');
+
+    if (customQuote) document.getElementById('quote-line').textContent = customQuote;
+
+    const pct = goal ? Math.round((readBooks / goal) * 100) : 0;
+    const ratio = goal ? Math.min(1, readBooks / goal) : 0;
+    const offset = CIRC * (1 - ratio);
+
+    document.getElementById('goal-title').textContent = `📚 Meta · ${year}`;
+    document.getElementById('goal-ring').style.strokeDashoffset = offset.toFixed(3);
+    document.getElementById('read-val').textContent = fmtInt(readBooks);
+    document.getElementById('goal-val').textContent = `/ ${fmtInt(goal)} livros`;
+    document.getElementById('goal-pct').textContent = `${pct}%`;
+
+    let pillText = 'Defina uma meta';
+    if (goal > 0) {
+      const diff = readBooks - goal;
+      if (diff > 0) pillText = `Meta batida! +${diff} ✓`;
+      else if (diff === 0) pillText = 'Meta batida! ✓';
+      else pillText = `Faltam ${Math.abs(diff)} ${Math.abs(diff) === 1 ? 'livro' : 'livros'}`;
+    }
+    document.getElementById('goal-pill').textContent = pillText;
+
+    document.getElementById('vol-title').textContent = `Volume · ${year}`;
+    document.getElementById('pages-year').textContent = fmtInt(pagesYear);
+    document.getElementById('total-books').textContent = `${fmtInt(totalBooks)} livros lidos no acervo`;
+
+    document.getElementById('days-pill').textContent = `${days7d}/7 dias`;
+    document.getElementById('pages-7d').textContent = fmtInt(pages7d);
+    document.getElementById('pages-month').textContent = `${fmtInt(pagesMonth)} págs em ${monthLabel}`;
+
+    const booksRaw = (p.get('b') || '').trim();
+    const books = booksRaw
+      ? booksRaw.split('|').slice(0, 4).map(entry => {
+          const parts = entry.split('~');
+          const title = (parts[0] || '').trim();
+          const cur = Math.max(0, Number(parts[1]) || 0);
+          const tot = Math.max(0, Number(parts[2]) || 0);
+          const bpct = tot > 0 ? Math.max(0, Math.min(100, Math.round((cur / tot) * 100))) : 0;
+          return { title, cur, tot, bpct };
+        }).filter(b => b.title)
+      : [];
+
+    document.getElementById('cur-count').textContent =
+      books.length === 1 ? '1 livro' : `${books.length} livros`;
+
+    const listEl = document.getElementById('book-list');
+    listEl.innerHTML = '';
+    if (!books.length) {
+      const empty = document.createElement('div');
+      empty.className = 'empty-books';
+      empty.textContent = 'Nenhum livro em andamento';
+      listEl.appendChild(empty);
+    } else {
+      books.forEach((b, idx) => {
+        const item = document.createElement('div');
+        item.className = 'book-item';
+
+        const row = document.createElement('div');
+        row.className = 'book-row';
+
+        const name = document.createElement('span');
+        name.className = 'book-name';
+        name.textContent = b.title;
+        name.title = b.title;
+
+        const meta = document.createElement('span');
+        meta.className = 'book-meta';
+        meta.textContent = b.tot > 0 ? `${b.cur}/${b.tot} · ${b.bpct}%` : `${b.cur} p.`;
+
+        row.appendChild(name);
+        row.appendChild(meta);
+
+        const track = document.createElement('div');
+        track.className = 'track';
+        const fill = document.createElement('div');
+        fill.className = `fill c${idx % 4}`;
+        fill.style.width = `${b.bpct}%`;
+        track.appendChild(fill);
+
+        item.appendChild(row);
+        item.appendChild(track);
+        listEl.appendChild(item);
+      });
+    }
+
+    document.getElementById('sync-label').textContent = full ? `Sincronizado em ${full}` : 'Aguardando sincronização';
+  }
+
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

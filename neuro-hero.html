@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS NEUROLEARNING — Header</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+    --bg: #fdf3ef;
+    --border: #f5ddd4;
+    --ink: #4f251b;
+    --muted: #8f5c50;
+    --accent: #e3836d;
+    --pill-bg: #ffffff;
+    --p1: #e3836d; --p2: #947bd3; --p3: #4eab78;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+      --bg: #2b201d;
+      --border: #44312c;
+      --ink: #fcebe6;
+      --muted: #c99c91;
+      --accent: #ee9782;
+      --pill-bg: #201715;
+      --p1: #ee9782; --p2: #b29ce8; --p3: #6ac490;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .shell { width: 100%; padding: 6px; }
+  .banner {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+  .left { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .micro {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--muted); display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .title { font-size: 22px; font-weight: 800; letter-spacing: -0.025em; color: var(--ink); line-height: 1.15; }
+  .quote {
+    border-left: 2.5px solid var(--accent);
+    padding-left: 11px;
+    font-size: 12.5px; font-style: italic; font-weight: 500;
+    color: var(--muted); line-height: 1.4;
+    margin-top: 2px;
+  }
+  .pillars { display: flex; flex-direction: column; gap: 7px; flex-shrink: 0; }
+  .pill {
+    background: var(--pill-bg); border: 1px solid var(--border); border-radius: 999px;
+    padding: 5px 12px; font-size: 11px; font-weight: 650; color: var(--ink);
+    display: inline-flex; align-items: center; gap: 7px; white-space: nowrap;
+  }
+  .pdot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+  .p1 { background: var(--p1); }
+  .p2 { background: var(--p2); }
+  .p3 { background: var(--p3); }
+  @media (max-width: 600px) {
+    .banner { flex-direction: column; align-items: flex-start; }
+    .pillars { flex-direction: row; flex-wrap: wrap; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="banner">
+    <div class="left">
+      <div class="micro"><span class="dot"></span><span id="eyebrow">NEXUS NEUROLEARNING</span></div>
+      <div class="title" id="title">Cérebro, aprendizagem e desenvolvimento humano</div>
+      <div class="quote" id="quote">“Aprender é formar caminhos — e voltar a percorrê-los com novos olhos.”</div>
+    </div>
+    <div class="pillars">
+      <div class="pill"><span class="pdot p1"></span><span id="p1">Aulas Particulares &amp; Mentoria</span></div>
+      <div class="pill"><span class="pdot p2"></span><span id="p2">Neuropsicopedagogia &amp; ABA</span></div>
+      <div class="pill"><span class="pdot p3"></span><span id="p3">Kivoa Product Studio</span></div>
+    </div>
+  </div>
+</div>
+<script>
+  const raw = (location.hash && location.hash.length > 1)
+    ? location.hash.slice(1)
+    : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+  const p = new URLSearchParams(raw);
+  if (p.get('eyebrow')) document.getElementById('eyebrow').textContent = p.get('eyebrow');
+  if (p.get('title')) document.getElementById('title').textContent = p.get('title');
+  if (p.get('quote')) document.getElementById('quote').textContent = p.get('quote');
+  if (p.get('p1')) document.getElementById('p1').textContent = p.get('p1');
+  if (p.get('p2')) document.getElementById('p2').textContent = p.get('p2');
+  if (p.get('p3')) document.getElementById('p3').textContent = p.get('p3');
+</script>
+</body>
+</html>

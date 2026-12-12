@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS FINANCE — Pulso Mensal</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+
+    --net-bg: #eef7f2; --net-border: #d5ebdf; --net-ink: #1e4231; --net-muted: #567a68;
+    --net-accent: #4eab78; --net-track: #d6ebe0; --net-pill-bg: #ffffff;
+
+    --rec-bg: #f0f8f4; --rec-border: #d7ecdf; --rec-ink: #1f4533; --rec-muted: #577d6a; --rec-dot: #4eab78;
+    --desp-bg: #fdf2f3; --desp-border: #f5d8dc; --desp-ink: #5d2830; --desp-muted: #965d66; --desp-dot: #e06d7d;
+
+    --acc-bg: #eef5fc; --acc-border: #d7e7f7; --acc-ink: #223b54; --acc-muted: #5d7a96; --acc-dot: #5a9ee6;
+    --recor-bg: #fcf6ea; --recor-border: #f2e3c6; --recor-ink: #59441e; --recor-muted: #8f774c; --recor-dot: #d9a036;
+
+    --footer: #8e969e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+
+      --net-bg: #1c2922; --net-border: #2a3f33; --net-ink: #e4f5eb; --net-muted: #93b5a1;
+      --net-accent: #6ac490; --net-track: #293e32; --net-pill-bg: #151f19;
+
+      --rec-bg: #1b2821; --rec-border: #293d32; --rec-ink: #e4f5eb; --rec-muted: #91b5a0; --rec-dot: #6ac490;
+      --desp-bg: #2e1f22; --desp-border: #472e33; --desp-ink: #fce8eb; --desp-muted: #c999a1; --desp-dot: #eb8593;
+
+      --acc-bg: #1c2530; --acc-border: #2a394a; --acc-ink: #e4f0fc; --acc-muted: #91aec9; --acc-dot: #6db3f2;
+      --recor-bg: #2b251b; --recor-border: #443a28; --recor-ink: #faf0dc; --recor-muted: #c7b48e; --recor-dot: #e6b85c;
+
+      --footer: #787d82;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .shell { width: 100%; padding: 6px; display: flex; flex-direction: column; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 12px; align-items: stretch; }
+
+  .micro {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  /* Net card */
+  .net-card {
+    background: var(--net-bg); border: 1px solid var(--net-border); border-radius: 18px;
+    padding: 15px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .net-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .net-card .micro { color: var(--net-muted); }
+  .eye-btn {
+    border: 1px solid var(--net-border); background: var(--net-pill-bg); color: var(--net-muted);
+    border-radius: 999px; padding: 3px 9px; font-size: 10.5px; font-weight: 650;
+    cursor: pointer; font-family: inherit;
+  }
+  .eye-btn:hover { opacity: 0.85; }
+  .net-main { display: flex; flex-direction: column; gap: 4px; }
+  .net-val {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--net-ink);
+    font-variant-numeric: tabular-nums; line-height: 1.05;
+  }
+  .net-sub { font-size: 11.5px; font-weight: 500; color: var(--net-muted); }
+  .bar-wrap { display: flex; flex-direction: column; gap: 5px; }
+  .bar-labels { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 650; color: var(--net-muted); }
+  .track { width: 100%; height: 7px; border-radius: 999px; background: var(--net-track); overflow: hidden; display: flex; }
+  .fill-rec { height: 100%; background: var(--net-accent); transition: width 0.5s ease; }
+  .fill-desp { height: 100%; background: var(--desp-dot); transition: width 0.5s ease; }
+
+  /* Stacked columns */
+  .col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+  .card {
+    flex: 1; border-radius: 16px; padding: 13px 15px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 5px;
+  }
+  .card-val { font-size: 21px; font-weight: 800; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .card-sub { font-size: 11px; font-weight: 500; }
+
+  .rec { background: var(--rec-bg); border: 1px solid var(--rec-border); color: var(--rec-ink); }
+  .rec .micro, .rec .card-sub { color: var(--rec-muted); }
+  .rec .dot { background: var(--rec-dot); }
+
+  .desp { background: var(--desp-bg); border: 1px solid var(--desp-border); color: var(--desp-ink); }
+  .desp .micro, .desp .card-sub { color: var(--desp-muted); }
+  .desp .dot { background: var(--desp-dot); }
+
+  .acc { background: var(--acc-bg); border: 1px solid var(--acc-border); color: var(--acc-ink); }
+  .acc .micro, .acc .card-sub { color: var(--acc-muted); }
+  .acc .dot { background: var(--acc-dot); }
+
+  .recor { background: var(--recor-bg); border: 1px solid var(--recor-border); color: var(--recor-ink); }
+  .recor .micro, .recor .card-sub { color: var(--recor-muted); }
+  .recor .dot { background: var(--recor-dot); }
+
+  .masked { filter: blur(6px); user-select: none; }
+
+  .footer { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--footer); padding: 0 6px; }
+  @media (max-width: 680px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="grid">
+    <div class="net-card">
+      <div class="net-top">
+        <span class="micro">💚 Saldo · <span id="month-label">Mês</span></span>
+        <button class="eye-btn" id="eye-btn" type="button" title="Ocultar valores">👁️ Ocultar</button>
+      </div>
+      <div class="net-main">
+        <div class="net-val money" id="net-val">R$ 0,00</div>
+        <div class="net-sub" id="net-sub">Fluxo líquido registrado no mês</div>
+      </div>
+      <div class="bar-wrap">
+        <div class="bar-labels">
+          <span id="ratio-left">Retenção: 0%</span>
+          <span id="ratio-right">Saídas: 0%</span>
+        </div>
+        <div class="track">
+          <div class="fill-rec" id="fill-rec" style="width:0%"></div>
+          <div class="fill-desp" id="fill-desp" style="width:0%"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card rec">
+        <span class="micro"><span class="dot"></span>Receitas · Mês</span>
+        <div class="card-val money" id="rec-val">R$ 0,00</div>
+        <div class="card-sub" id="rec-sub">0 lançamentos</div>
+      </div>
+      <div class="card desp">
+        <span class="micro"><span class="dot"></span>Despesas · Mês</span>
+        <div class="card-val money" id="desp-val">R$ 0,00</div>
+        <div class="card-sub" id="desp-sub">0 lançamentos</div>
+      </div>
+    </div>
+
+    <div class="col">
+      <div class="card acc">
+        <span class="micro"><span class="dot"></span>Saldo em Contas</span>
+        <div class="card-val money" id="acc-val">R$ 0,00</div>
+        <div class="card-sub" id="acc-sub">Último extrato</div>
+      </div>
+      <div class="card recor">
+        <span class="micro"><span class="dot"></span>Recorrentes Ativas</span>
+        <div class="card-val" id="recor-val">0 contas</div>
+        <div class="card-sub money" id="recor-sub">Previsto mensal</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>NEXUS FINANCE · Pessoal</span><span id="sync-label">Aguardando sincronização</span></div>
+</div>
+
+<script>
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+  function num(p, k, fb) {
+    const v = Number(p.get(k));
+    return Number.isFinite(v) ? v : fb;
+  }
+  function fmtBRL(n, showPlus) {
+    const sign = n < 0 ? '-' : (showPlus && n > 0 ? '+' : '');
+    const abs = Math.abs(n).toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return `${sign}R$ ${abs}`;
+  }
+  function render() {
+    const p = readParams();
+    const month = p.get('m') || 'Mês';
+    const rec = num(p, 'rec', 0);
+    const recc = Math.round(num(p, 'recc', 0));
+    const desp = num(p, 'desp', 0);
+    const despc = Math.round(num(p, 'despc', 0));
+    const bal = num(p, 'bal', 0);
+    const accs = Math.round(num(p, 'accs', 0));
+    const ext = p.get('ext') || '';
+    const rc = Math.round(num(p, 'rc', 0));
+    const rv = num(p, 'rv', 0);
+    const full = p.get('full') || '';
+
+    const net = rec - desp;
+    document.getElementById('month-label').textContent = month;
+    document.getElementById('net-val').textContent = fmtBRL(net, true);
+
+    let retPct = 0, outPct = 0;
+    if (rec > 0) {
+      outPct = Math.min(100, Math.round((desp / rec) * 100));
+      retPct = Math.max(0, 100 - outPct);
+    } else if (desp > 0) {
+      outPct = 100;
+    }
+    document.getElementById('ratio-left').textContent = `Retenção: ${retPct}%`;
+    document.getElementById('ratio-right').textContent = `Saídas: ${outPct}%`;
+    document.getElementById('fill-rec').style.width = `${retPct}%`;
+    document.getElementById('fill-desp').style.width = `${outPct}%`;
+
+    document.getElementById('rec-val').textContent = fmtBRL(rec, false);
+    document.getElementById('rec-sub').textContent = `${recc} ${recc === 1 ? 'lançamento' : 'lançamentos'}`;
+
+    document.getElementById('desp-val').textContent = fmtBRL(desp, false);
+    document.getElementById('desp-sub').textContent = `${despc} ${despc === 1 ? 'lançamento' : 'lançamentos'}`;
+
+    document.getElementById('acc-val').textContent = fmtBRL(bal, false);
+    document.getElementById('acc-sub').textContent = ext
+      ? `${accs} ${accs === 1 ? 'conta' : 'contas'} · extrato ${ext}`
+      : `${accs} ${accs === 1 ? 'conta' : 'contas'} mapeadas`;
+
+    document.getElementById('recor-val').textContent = `${rc} ${rc === 1 ? 'conta' : 'contas'}`;
+    document.getElementById('recor-sub').textContent = rv > 0 ? `Base esperada: ${fmtBRL(rv, false)}+` : 'Sem valores previstos';
+
+    document.getElementById('sync-label').textContent = full ? `Sincronizado em ${full}` : 'Aguardando sincronização';
+  }
+
+  let hidden = false;
+  const eyeBtn = document.getElementById('eye-btn');
+  eyeBtn.addEventListener('click', () => {
+    hidden = !hidden;
+    document.querySelectorAll('.money').forEach(el => el.classList.toggle('masked', hidden));
+    eyeBtn.textContent = hidden ? '🙈 Mostrar' : '👁️ Ocultar';
+  });
+
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

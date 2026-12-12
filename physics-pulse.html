@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PHYSICS REBUILD — Laboratório</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+
+    --main-bg: #fcf6ea; --main-border: #f2e2c2; --main-ink: #543e18; --main-muted: #8c7346;
+    --main-accent: #d9a036; --main-pill-bg: #ffffff;
+
+    --c1-bg: #eef5fc; --c1-border: #d7e7f7; --c1-ink: #223b54; --c1-muted: #5d7a96; --c1-dot: #5a9ee6;
+    --c2-bg: #f4f1fa; --c2-border: #e3dcf3; --c2-ink: #372859; --c2-muted: #746496; --c2-dot: #947bd3;
+    --c3-bg: #fdf2f3; --c3-border: #f5d8dc; --c3-ink: #5d2830; --c3-muted: #965d66; --c3-dot: #e06d7d;
+    --c4-bg: #eef7f2; --c4-border: #d5ebdf; --c4-ink: #224433; --c4-muted: #597c6a; --c4-dot: #4eab78;
+
+    --footer: #8e969e;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+
+      --main-bg: #2b2419; --main-border: #443826; --main-ink: #faf0db; --main-muted: #c9b58e;
+      --main-accent: #e6b85c; --main-pill-bg: #211b13;
+
+      --c1-bg: #1c2530; --c1-border: #2a394a; --c1-ink: #e4f0fc; --c1-muted: #91aec9; --c1-dot: #6db3f2;
+      --c2-bg: #231f2e; --c2-border: #362e49; --c2-ink: #efe9fc; --c2-muted: #aea0cc; --c2-dot: #b29ce8;
+      --c3-bg: #2e1f22; --c3-border: #472e33; --c3-ink: #fce8eb; --c3-muted: #c999a1; --c3-dot: #eb8593;
+      --c4-bg: #1c2922; --c4-border: #2a3f33; --c4-ink: #e4f5eb; --c4-muted: #93b5a1; --c4-dot: #6ac490;
+
+      --footer: #787d82;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .shell { width: 100%; padding: 6px; display: flex; flex-direction: column; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 1.35fr 1.65fr; gap: 12px; align-items: stretch; }
+
+  .micro {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+  .hero {
+    background: var(--main-bg); border: 1px solid var(--main-border); border-radius: 18px;
+    padding: 16px 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+  }
+  .hero .micro { color: var(--main-muted); }
+  .hero-title { font-size: 19px; font-weight: 800; letter-spacing: -0.025em; color: var(--main-ink); line-height: 1.15; }
+  .hero-sub { font-size: 11.5px; color: var(--main-muted); line-height: 1.4; }
+  .next-box {
+    background: var(--main-pill-bg); border: 1px solid var(--main-border); border-radius: 12px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 3px;
+  }
+  .next-label { font-size: 9.5px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--main-accent); }
+  .next-text { font-size: 12px; font-weight: 550; color: var(--main-ink); line-height: 1.35; }
+
+  .kpi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .kpi {
+    border-radius: 16px; padding: 13px 15px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 6px;
+  }
+  .kpi-val { font-size: 27px; font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .kpi-sub { font-size: 11px; font-weight: 500; }
+
+  .c1 { background: var(--c1-bg); border: 1px solid var(--c1-border); color: var(--c1-ink); }
+  .c1 .micro, .c1 .kpi-sub { color: var(--c1-muted); }
+  .c1 .dot { background: var(--c1-dot); }
+
+  .c2 { background: var(--c2-bg); border: 1px solid var(--c2-border); color: var(--c2-ink); }
+  .c2 .micro, .c2 .kpi-sub { color: var(--c2-muted); }
+  .c2 .dot { background: var(--c2-dot); }
+
+  .c3 { background: var(--c3-bg); border: 1px solid var(--c3-border); color: var(--c3-ink); }
+  .c3 .micro, .c3 .kpi-sub { color: var(--c3-muted); }
+  .c3 .dot { background: var(--c3-dot); }
+
+  .c4 { background: var(--c4-bg); border: 1px solid var(--c4-border); color: var(--c4-ink); }
+  .c4 .micro, .c4 .kpi-sub { color: var(--c4-muted); }
+  .c4 .dot { background: var(--c4-dot); }
+
+  .footer { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--footer); padding: 0 6px; }
+  @media (max-width: 640px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="grid">
+    <div class="hero">
+      <div>
+        <div class="micro">⚛️ Physics Rebuild</div>
+        <div class="hero-title" style="margin-top:6px">Reconstrução no seu ritmo</div>
+        <div class="hero-sub" style="margin-top:3px">Escolha um tema · investigue com evidências · registre o que demonstrou.</div>
+      </div>
+      <div class="next-box">
+        <div class="next-label">✦ Próxima possibilidade</div>
+        <div class="next-text" id="next-text">Escolha um conceito do Atlas para investigar.</div>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi c1">
+        <span class="micro"><span class="dot"></span>Atlas de Conceitos</span>
+        <div class="kpi-val" id="c-val">0</div>
+        <div class="kpi-sub" id="c-sub">0 em reconstrução</div>
+      </div>
+      <div class="kpi c2">
+        <span class="micro"><span class="dot"></span>Sessões</span>
+        <div class="kpi-val" id="s-val">0</div>
+        <div class="kpi-sub" id="s-sub">Diário de Aprendizagem</div>
+      </div>
+      <div class="kpi c3">
+        <span class="micro"><span class="dot"></span>Mapa de Lacunas</span>
+        <div class="kpi-val" id="l-val">0</div>
+        <div class="kpi-sub" id="l-sub">em investigação</div>
+      </div>
+      <div class="kpi c4">
+        <span class="micro"><span class="dot"></span>Flashcards · Vaia</span>
+        <div class="kpi-val" id="f-val">0</div>
+        <div class="kpi-sub" id="f-sub">cartões prontos</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>PHYSICS REBUILD · Protocolo v1.1</span><span id="sync-label">Aguardando sincronização</span></div>
+</div>
+
+<script>
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+  function num(p, k, fb) {
+    const v = Number(p.get(k));
+    return Number.isFinite(v) ? v : fb;
+  }
+  function render() {
+    const p = readParams();
+    const c = Math.max(0, Math.round(num(p, 'c', 0)));
+    const cr = Math.max(0, Math.round(num(p, 'cr', 0)));
+    const cm = Math.max(0, Math.round(num(p, 'cm', 0)));
+    const s = Math.max(0, Math.round(num(p, 's', 0)));
+    const l = Math.max(0, Math.round(num(p, 'l', 0)));
+    const f = Math.max(0, Math.round(num(p, 'f', 0)));
+    const next = p.get('next');
+    const full = p.get('full') || '';
+
+    document.getElementById('c-val').textContent = String(c);
+    document.getElementById('c-sub').textContent = cm > 0
+      ? `${cm} consolidados · ${cr} em reconstrução`
+      : `${cr} em reconstrução`;
+    document.getElementById('s-val').textContent = String(s);
+    document.getElementById('s-sub').textContent = s === 1 ? '1 sessão registrada' : `${s} sessões registradas`;
+    document.getElementById('l-val').textContent = String(l);
+    document.getElementById('l-sub').textContent = l === 1 ? '1 questão em investigação' : `${l} questões em investigação`;
+    document.getElementById('f-val').textContent = String(f);
+    document.getElementById('f-sub').textContent = f === 0 ? 'pronto para gerar após sessão' : `${f} cartões no banco`;
+
+    if (next) document.getElementById('next-text').textContent = next;
+    document.getElementById('sync-label').textContent = full ? `Sincronizado em ${full}` : 'Aguardando sincronização';
+  }
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

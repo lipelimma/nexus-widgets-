@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS LIFE — Saúde & Hábitos</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+    --water-bg: #eef5fc; --water-border: #d7e7f7; --water-ink: #25425c; --water-muted: #5f7c96;
+    --water-ring-track: #d9e8f6; --water-ring: #5a9ee6; --water-pill-bg: #ffffff;
+    --sleep-bg: #f4f1fa; --sleep-border: #e3dcf3; --sleep-ink: #3c2f59; --sleep-muted: #746794;
+    --sleep-bar: #947bd3; --sleep-track: #e4ddf4;
+    --steps-bg: #f0f7f2; --steps-border: #d8eadf; --steps-ink: #274736; --steps-muted: #5f806e;
+    --steps-bar: #58ad7d; --steps-track: #d8ebe0;
+    --energy-bg: #fdf2f0; --energy-border: #f5ddd8; --energy-ink: #5a3129; --energy-muted: #93665d;
+    --energy-bar: #e3836d; --energy-track: #f4dcd7;
+    --footer: #8e969e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+      --water-bg: #1d2630; --water-border: #2a3949; --water-ink: #e3f0fc; --water-muted: #93b0cb;
+      --water-ring-track: #29394a; --water-ring: #6db3f2; --water-pill-bg: #161e26;
+      --sleep-bg: #242030; --sleep-border: #352e47; --sleep-ink: #ece6fa; --sleep-muted: #aba0c7;
+      --sleep-bar: #b29ce8; --sleep-track: #342d47;
+      --steps-bg: #1d2922; --steps-border: #2b3f33; --steps-ink: #e4f5eb; --steps-muted: #93b5a1;
+      --steps-bar: #72c494; --steps-track: #2a3e32;
+      --energy-bg: #2e211f; --energy-border: #45302c; --energy-ink: #fae9e6; --energy-muted: #c79e96;
+      --energy-bar: #ee9782; --energy-track: #442f2b;
+      --footer: #787d82;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .shell { width: 100%; padding: 6px; display: flex; flex-direction: column; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 1.05fr 1.95fr; gap: 12px; align-items: stretch; }
+  .water-card {
+    background: var(--water-bg); border: 1px solid var(--water-border); border-radius: 18px;
+    padding: 16px 18px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .micro { font-size: 10.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
+  .water-card .micro { color: var(--water-muted); }
+  .ring-wrap { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
+  .ring-wrap svg { width: 132px; height: 132px; transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: var(--water-ring-track); stroke-width: 10; }
+  .ring-fill { fill: none; stroke: var(--water-ring); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 0.5s ease; }
+  .ring-center { position: absolute; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .ring-val { font-size: 27px; font-weight: 750; letter-spacing: -0.03em; color: var(--water-ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .ring-goal { font-size: 11px; font-weight: 600; color: var(--water-muted); }
+  .ring-pct { font-size: 10.5px; font-weight: 700; color: var(--water-ring); margin-top: 2px; }
+  .water-pill { font-size: 11.5px; font-weight: 600; color: var(--water-ink); background: var(--water-pill-bg); border: 1px solid var(--water-border); padding: 5px 12px; border-radius: 999px; }
+  .stats-col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+  .stat-card { flex: 1; border-radius: 16px; padding: 13px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .stat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .stat-main { display: flex; align-items: baseline; gap: 8px; }
+  .stat-val { font-size: 22px; font-weight: 750; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat-sub { font-size: 11.5px; font-weight: 500; }
+  .bar-track { width: 100%; height: 6px; border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+  .sleep { background: var(--sleep-bg); border: 1px solid var(--sleep-border); color: var(--sleep-ink); }
+  .sleep .micro, .sleep .stat-sub { color: var(--sleep-muted); }
+  .sleep .bar-track { background: var(--sleep-track); }
+  .sleep .bar-fill { background: var(--sleep-bar); }
+  .steps { background: var(--steps-bg); border: 1px solid var(--steps-border); color: var(--steps-ink); }
+  .steps .micro, .steps .stat-sub { color: var(--steps-muted); }
+  .steps .bar-track { background: var(--steps-track); }
+  .steps .bar-fill { background: var(--steps-bar); }
+  .energy { background: var(--energy-bg); border: 1px solid var(--energy-border); color: var(--energy-ink); }
+  .energy .micro, .energy .stat-sub { color: var(--energy-muted); }
+  .energy .bar-track { background: var(--energy-track); }
+  .energy .bar-fill { background: var(--energy-bar); }
+  .footer { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--footer); padding: 0 6px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="grid">
+    <div class="water-card">
+      <div class="micro" id="water-title">💧 Água · Hoje</div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="54" />
+          <circle class="ring-fill" id="water-ring" cx="60" cy="60" r="54" />
+        </svg>
+        <div class="ring-center">
+          <div class="ring-val" id="water-val">0</div>
+          <div class="ring-goal" id="water-goal">/ 3.000 ml</div>
+          <div class="ring-pct" id="water-pct">0%</div>
+        </div>
+      </div>
+      <div class="water-pill" id="water-pill">Faltam 3.000 ml</div>
+    </div>
+    <div class="stats-col">
+      <div class="stat-card sleep">
+        <div class="stat-top"><span class="micro">😴 Sono · Média 7d</span><span class="stat-sub" id="sleep-meta">Ref. 8h · 0 dias</span></div>
+        <div class="stat-main"><span class="stat-val" id="sleep-val">--</span><span class="stat-sub" id="sleep-dec"></span></div>
+        <div class="bar-track"><div class="bar-fill" id="sleep-bar" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card steps">
+        <div class="stat-top"><span class="micro">👟 Passos · Média 7d</span><span class="stat-sub" id="steps-meta">Meta 10k · 0 dias</span></div>
+        <div class="stat-main"><span class="stat-val" id="steps-val">--</span><span class="stat-sub" id="steps-suffix">passos/dia</span></div>
+        <div class="bar-track"><div class="bar-fill" id="steps-bar" style="width:0%"></div></div>
+      </div>
+      <div class="stat-card energy">
+        <div class="stat-top"><span class="micro">🔥 Energia Ativa · Média 7d</span><span class="stat-sub" id="energy-meta">0 dias confirmados</span></div>
+        <div class="stat-main"><span class="stat-val" id="energy-val">--</span><span class="stat-sub">kcal/dia</span></div>
+        <div class="bar-track"><div class="bar-fill" id="energy-bar" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>NEXUS LIFE · Saúde &amp; Hábitos</span><span id="sync-label">Aguardando dados</span></div>
+</div>
+
+<script>
+  const CIRC = 2 * Math.PI * 54;
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+  function fmtInt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+  }
+  function num(p, k, fallback) {
+    const v = Number(p.get(k));
+    return Number.isFinite(v) ? v : fallback;
+  }
+  function render() {
+    const p = readParams();
+    const ddmm = p.get('ddmm') || '';
+    const full = p.get('full') || '';
+    const water = Math.max(0, num(p, 'w', 0));
+    const goal = Math.max(1, num(p, 'wg', 3000));
+    const sleepMin = Math.max(0, num(p, 'sm', 0));
+    const sleepDays = Math.max(0, Math.round(num(p, 'sd', 0)));
+    const steps = Math.max(0, num(p, 'st', 0));
+    const stepsDays = Math.max(0, Math.round(num(p, 'std', 0)));
+    const energy = Math.max(0, num(p, 'en', 0));
+    const energyDays = Math.max(0, Math.round(num(p, 'end', 0)));
+
+    document.getElementById('water-title').textContent = ddmm ? `💧 Água · Hoje (${ddmm})` : '💧 Água · Hoje';
+    const pct = Math.max(0, Math.min(100, Math.round((water / goal) * 100)));
+    const offset = CIRC * (1 - Math.min(1, water / goal));
+    const rem = Math.max(0, goal - water);
+    document.getElementById('water-ring').style.strokeDashoffset = offset.toFixed(3);
+    document.getElementById('water-val').textContent = fmtInt(water);
+    document.getElementById('water-goal').textContent = `/ ${fmtInt(goal)} ml`;
+    document.getElementById('water-pct').textContent = `${pct}%`;
+    document.getElementById('water-pill').textContent = rem === 0 ? 'Meta batida! ✓' : `Faltam ${fmtInt(rem)} ml`;
+
+    const totalMin = Math.round(sleepMin);
+    const sh = Math.floor(totalMin / 60), sm = totalMin % 60;
+    const sleepDec = (sleepMin / 60).toFixed(1).replace('.', ',');
+    const sleepPct = Math.max(0, Math.min(100, Math.round((sleepMin / 480) * 100)));
+    document.getElementById('sleep-meta').textContent = `Ref. 8h · ${sleepDays} ${sleepDays === 1 ? 'dia' : 'dias'}`;
+    document.getElementById('sleep-val').textContent = sleepDays ? `${sh}h ${String(sm).padStart(2, '0')}min` : '--';
+    document.getElementById('sleep-dec').textContent = sleepDays ? `(${sleepDec} h/noite)` : '';
+    document.getElementById('sleep-bar').style.width = `${sleepPct}%`;
+
+    const stepsPct = Math.max(0, Math.min(100, Math.round((steps / 10000) * 100)));
+    document.getElementById('steps-meta').textContent = `Meta 10k · ${stepsDays} ${stepsDays === 1 ? 'dia' : 'dias'}`;
+    document.getElementById('steps-val').textContent = stepsDays ? fmtInt(steps) : '--';
+    document.getElementById('steps-suffix').textContent = steps >= 10000 ? 'passos/dia ✓' : 'passos/dia';
+    document.getElementById('steps-bar').style.width = `${stepsPct}%`;
+
+    const energyPct = Math.max(0, Math.min(100, Math.round((energy / 1000) * 100)));
+    document.getElementById('energy-meta').textContent = `${energyDays} ${energyDays === 1 ? 'dia confirmado' : 'dias confirmados'}`;
+    document.getElementById('energy-val').textContent = energyDays ? `${fmtInt(energy)} cal` : '--';
+    document.getElementById('energy-bar').style.width = `${energyPct}%`;
+
+    document.getElementById('sync-label').textContent = full ? `Sincronizado em ${full}` : 'Aguardando sincronização';
+  }
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

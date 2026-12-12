@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS LIFE — Saudação & Relógio</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+    --card-bg: #f4f7fb;
+    --card-border: #dce7f5;
+    --ink: #22354a;
+    --muted: #5d748c;
+    --pill-bg: #ffffff;
+    --accent: #5a9ee6;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+      --card-bg: #1c242d;
+      --card-border: #2a3746;
+      --ink: #e8f1fa;
+      --muted: #93acc4;
+      --pill-bg: #151c24;
+      --accent: #6db3f2;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .shell { width: 100%; padding: 4px; }
+  .bar {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 18px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .left { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .micro {
+    font-size: 10px; font-weight: 700; letter-spacing: 0.11em;
+    text-transform: uppercase; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); display: inline-block; }
+  .greet { font-size: 21px; font-weight: 750; letter-spacing: -0.025em; color: var(--ink); line-height: 1.15; }
+  .date { font-size: 12.5px; font-weight: 500; color: var(--muted); text-transform: capitalize; }
+  .right {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 4px; flex-shrink: 0;
+  }
+  .clock {
+    font-size: 28px; font-weight: 800; letter-spacing: -0.03em; color: var(--ink);
+    font-variant-numeric: tabular-nums; line-height: 1;
+  }
+  .city {
+    font-size: 11px; font-weight: 600; color: var(--muted);
+    background: var(--pill-bg); border: 1px solid var(--card-border);
+    padding: 3px 10px; border-radius: 999px;
+  }
+  @media (max-width: 480px) {
+    .bar { flex-direction: column; align-items: flex-start; }
+    .right { align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="bar">
+    <div class="left">
+      <div class="micro"><span class="dot"></span><span id="eyebrow">NEXUS LIFE</span></div>
+      <div class="greet" id="greeting">Olá</div>
+      <div class="date" id="dateStr">Carregando...</div>
+    </div>
+    <div class="right">
+      <div class="clock" id="clock">--:--</div>
+      <div class="city" id="city">BRT</div>
+    </div>
+  </div>
+</div>
+<script>
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+  function update() {
+    const p = readParams();
+    const tz = p.get('tz') || 'America/Sao_Paulo';
+    const name = p.get('name') || '';
+    const city = p.get('city') || 'America/Sao_Paulo';
+    const eyebrow = p.get('eyebrow') || 'NEXUS LIFE · DAILY PULSE';
+
+    document.getElementById('eyebrow').textContent = eyebrow;
+    document.getElementById('city').textContent = city;
+
+    const now = new Date();
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz, hour: '2-digit', minute: '2-digit', hour12: false
+    });
+    const map = {};
+    for (const part of fmt.formatToParts(now)) map[part.type] = part.value;
+    const h = Number(map.hour) === 24 ? 0 : Number(map.hour);
+    const prefix = h < 12 ? 'Bom dia' : h < 18 ? 'Boa tarde' : 'Boa noite';
+
+    document.getElementById('greeting').textContent = name ? `${prefix}, ${name}` : prefix;
+    document.getElementById('clock').textContent = `${String(h).padStart(2, '0')}:${map.minute}`;
+    document.getElementById('dateStr').textContent = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: tz, weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+    }).format(now);
+  }
+  window.addEventListener('hashchange', update);
+  update();
+  setInterval(update, 15000);
+</script>
+</body>
+</html>

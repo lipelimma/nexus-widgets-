@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS EDUCATION — KPIs Operacionais</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+    --main-bg: #eef7f2; --main-border: #d5ebdf; --main-ink: #224433; --main-muted: #597c6a;
+    --main-ring-track: #d6ebe0; --main-ring: #4eab78; --main-pill-bg: #ffffff;
+
+    --repor-bg: #fdf2f3; --repor-border: #f5d8dc; --repor-ink: #5d2830; --repor-muted: #965d66;
+    --repor-dot: #e06d7d;
+
+    --close-bg: #fcf6ea; --close-border: #f2e3c6; --close-ink: #59441e; --close-muted: #8f774c;
+    --close-dot: #d9a036;
+
+    --print-bg: #eef5fc; --print-border: #d7e7f7; --print-ink: #25425c; --print-muted: #5f7c96;
+    --print-dot: #5a9ee6;
+
+    --footer: #8e969e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+      --main-bg: #1d2922; --main-border: #2b3f33; --main-ink: #e4f5eb; --main-muted: #93b5a1;
+      --main-ring-track: #2a3e32; --main-ring: #6ac490; --main-pill-bg: #16201a;
+
+      --repor-bg: #2e1f22; --repor-border: #472e33; --repor-ink: #fce8eb; --repor-muted: #c999a1;
+      --repor-dot: #eb8593;
+
+      --close-bg: #2b251b; --close-border: #443a28; --close-ink: #faf0dc; --close-muted: #c7b48e;
+      --close-dot: #e6b85c;
+
+      --print-bg: #1d2630; --print-border: #2a3949; --print-ink: #e3f0fc; --print-muted: #93b0cb;
+      --print-dot: #6db3f2;
+
+      --footer: #787d82;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+  .shell { width: 100%; padding: 6px; display: flex; flex-direction: column; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 1.05fr 1.95fr; gap: 12px; align-items: stretch; }
+  .ring-card {
+    background: var(--main-bg); border: 1px solid var(--main-border); border-radius: 18px;
+    padding: 16px 18px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+  }
+  .micro { font-size: 10.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
+  .ring-card .micro { color: var(--main-muted); }
+  .ring-wrap { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
+  .ring-wrap svg { width: 132px; height: 132px; transform: rotate(-90deg); }
+  .ring-track { fill: none; stroke: var(--main-ring-track); stroke-width: 10; }
+  .ring-fill { fill: none; stroke: var(--main-ring); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 0.5s ease; }
+  .ring-center { position: absolute; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
+  .ring-val { font-size: 28px; font-weight: 750; letter-spacing: -0.03em; color: var(--main-ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .ring-goal { font-size: 11px; font-weight: 600; color: var(--main-muted); }
+  .ring-pct { font-size: 10.5px; font-weight: 700; color: var(--main-ring); margin-top: 2px; }
+  .pill { font-size: 11.5px; font-weight: 600; color: var(--main-ink); background: var(--main-pill-bg); border: 1px solid var(--main-border); padding: 5px 12px; border-radius: 999px; }
+  .stats-col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
+  .stat-card { flex: 1; border-radius: 16px; padding: 13px 16px; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .stat-left { display: flex; flex-direction: column; gap: 4px; }
+  .stat-title { display: inline-flex; align-items: center; gap: 7px; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .stat-sub { font-size: 11.5px; font-weight: 500; }
+  .stat-val { font-size: 26px; font-weight: 750; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .repor { background: var(--repor-bg); border: 1px solid var(--repor-border); color: var(--repor-ink); }
+  .repor .micro, .repor .stat-sub { color: var(--repor-muted); }
+  .repor .dot { background: var(--repor-dot); }
+  .close { background: var(--close-bg); border: 1px solid var(--close-border); color: var(--close-ink); }
+  .close .micro, .close .stat-sub { color: var(--close-muted); }
+  .close .dot { background: var(--close-dot); }
+  .print { background: var(--print-bg); border: 1px solid var(--print-border); color: var(--print-ink); }
+  .print .micro, .print .stat-sub { color: var(--print-muted); }
+  .print .dot { background: var(--print-dot); }
+  .footer { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--footer); padding: 0 6px; }
+  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="grid">
+    <div class="ring-card">
+      <div class="micro" id="ring-title">📚 Aulas · Mês</div>
+      <div class="ring-wrap">
+        <svg viewBox="0 0 120 120">
+          <circle class="ring-track" cx="60" cy="60" r="54" />
+          <circle class="ring-fill" id="ring-fill" cx="60" cy="60" r="54" />
+        </svg>
+        <div class="ring-center">
+          <div class="ring-val" id="given-val">0</div>
+          <div class="ring-goal" id="total-val">/ 0 aulas</div>
+          <div class="ring-pct" id="pct-val">0%</div>
+        </div>
+      </div>
+      <div class="pill" id="ring-pill">Aguardando dados</div>
+    </div>
+    <div class="stats-col">
+      <div class="stat-card repor">
+        <div class="stat-left">
+          <div class="stat-title"><span class="dot"></span><span class="micro">Aulas a Repor</span></div>
+          <span class="stat-sub" id="repor-sub">Particulares</span>
+        </div>
+        <div class="stat-val" id="repor-val">0</div>
+      </div>
+      <div class="stat-card close">
+        <div class="stat-left">
+          <div class="stat-title"><span class="dot"></span><span class="micro">Para Encerrar · Mês</span></div>
+          <span class="stat-sub" id="close-sub">Tudo em dia ✓</span>
+        </div>
+        <div class="stat-val" id="close-val">0</div>
+      </div>
+      <div class="stat-card print">
+        <div class="stat-left">
+          <div class="stat-title"><span class="dot"></span><span class="micro">Impressões Pendentes</span></div>
+          <span class="stat-sub" id="print-sub">Fila zerada ✓</span>
+        </div>
+        <div class="stat-val" id="print-val">0</div>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>NEXUS EDUCATION · Operational Intelligence</span><span id="sync-label">Aguardando dados</span></div>
+</div>
+
+<script>
+  const CIRC = 2 * Math.PI * 54;
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+  function num(p, k, fallback) {
+    const v = Number(p.get(k));
+    return Number.isFinite(v) ? v : fallback;
+  }
+  function render() {
+    const p = readParams();
+    const month = p.get('m') || 'Mês';
+    const full = p.get('full') || '';
+    const given = Math.max(0, Math.round(num(p, 'g', 0)));
+    const total = Math.max(0, Math.round(num(p, 'pt', 0)));
+    const reporTotal = Math.max(0, Math.round(num(p, 'rt', 0)));
+    const reporMonth = Math.max(0, Math.round(num(p, 'rm', 0)));
+    const toClose = Math.max(0, Math.round(num(p, 'tc', 0)));
+    const prints = Math.max(0, Math.round(num(p, 'pr', 0)));
+
+    const pct = total ? Math.max(0, Math.min(100, Math.round((given / total) * 100))) : 0;
+    const offset = total ? CIRC * (1 - Math.min(1, given / total)) : CIRC;
+    const rem = Math.max(0, total - given);
+
+    document.getElementById('ring-title').textContent = `📚 Aulas · ${month}`;
+    document.getElementById('ring-fill').style.strokeDashoffset = offset.toFixed(3);
+    document.getElementById('given-val').textContent = String(given);
+    document.getElementById('total-val').textContent = `/ ${total} aulas`;
+    document.getElementById('pct-val').textContent = `${pct}%`;
+    document.getElementById('ring-pill').textContent = total === 0
+      ? 'Sem aulas planejadas'
+      : (rem === 0 ? 'Mês concluído! ✓' : `Faltam ${rem} ${rem === 1 ? 'aula' : 'aulas'}`);
+
+    document.getElementById('repor-val').textContent = String(reporTotal);
+    document.getElementById('repor-sub').textContent = `Particulares · ${reporMonth} de ${month.toLowerCase()}`;
+    document.getElementById('close-val').textContent = String(toClose);
+    document.getElementById('close-sub').textContent = toClose === 0 ? 'Tudo em dia ✓' : 'aguardando Storyboard';
+    document.getElementById('print-val').textContent = String(prints);
+    document.getElementById('print-sub').textContent = prints === 0 ? 'Fila zerada ✓' : 'na fila (próx. 30 dias)';
+    document.getElementById('sync-label').textContent = full ? `Sincronizado em ${full}` : 'Aguardando sincronização';
+  }
+  window.addEventListener('hashchange', render);
+  render();
+</script>
+</body>
+</html>

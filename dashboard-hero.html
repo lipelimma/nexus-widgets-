@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NEXUS — Dashboard Hero</title>
+<style>
+  :root {
+    --page-bg: #ffffff;
+
+    --hero-bg: #f6f5fa;
+    --hero-border: #e6e2f2;
+    --hero-ink: #272336;
+    --hero-muted: #6e6885;
+    --hero-quote: #3b3552;
+    --hero-pill-bg: #ffffff;
+    --hero-accent: #4eab78;
+
+    --prog-bg: #eef5fc;
+    --prog-border: #d7e7f7;
+    --prog-ink: #223b54;
+    --prog-muted: #5d7a96;
+    --prog-track: #d9e9f7;
+
+    --bar-day: #5a9ee6;
+    --bar-week: #4eab78;
+    --bar-month: #947bd3;
+    --bar-year: #d9a036;
+
+    --count-bg: #fdf3ef;
+    --count-border: #f5ddd4;
+    --count-ink: #572b20;
+    --count-muted: #946154;
+    --count-accent: #e3836d;
+    --count-pill-bg: #ffffff;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --page-bg: #191919;
+
+      --hero-bg: #222029;
+      --hero-border: #343042;
+      --hero-ink: #f0edf8;
+      --hero-muted: #a9a2c0;
+      --hero-quote: #ded8f0;
+      --hero-pill-bg: #1a1821;
+      --hero-accent: #6ac490;
+
+      --prog-bg: #1c2530;
+      --prog-border: #2a394a;
+      --prog-ink: #e4f0fc;
+      --prog-muted: #91aec9;
+      --prog-track: #293848;
+
+      --bar-day: #6db3f2;
+      --bar-week: #6ac490;
+      --bar-month: #ac96e6;
+      --bar-year: #e6b85c;
+
+      --count-bg: #2c211e;
+      --count-border: #45322d;
+      --count-ink: #fcebe6;
+      --count-muted: #c99d91;
+      --count-accent: #ee9782;
+      --count-pill-bg: #221917;
+    }
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: var(--page-bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  .shell { width: 100%; padding: 4px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1.35fr 1.05fr 0.85fr;
+    gap: 12px;
+    align-items: stretch;
+  }
+
+  .card {
+    border-radius: 18px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .micro {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.11em;
+    text-transform: uppercase;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hero { background: var(--hero-bg); border: 1px solid var(--hero-border); color: var(--hero-ink); }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .hero .micro { color: var(--hero-muted); }
+  .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hero-accent); display: inline-block; flex-shrink: 0; }
+  .clock-pill {
+    font-size: 11.5px; font-weight: 650; color: var(--hero-ink);
+    background: var(--hero-pill-bg); border: 1px solid var(--hero-border);
+    padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .greet-row { display: flex; flex-direction: column; gap: 3px; }
+  .greet { font-size: 20px; font-weight: 750; letter-spacing: -0.025em; color: var(--hero-ink); line-height: 1.15; }
+  .date-str { font-size: 12px; font-weight: 500; color: var(--hero-muted); text-transform: capitalize; }
+  .quote-box { border-left: 2.5px solid var(--bar-month); padding-left: 11px; display: flex; flex-direction: column; gap: 2px; }
+  .quote-text { font-size: 12.5px; line-height: 1.4; font-style: italic; font-weight: 500; color: var(--hero-quote); }
+  .quote-author { font-size: 10.5px; font-weight: 600; color: var(--hero-muted); }
+
+  .progress-card { background: var(--prog-bg); border: 1px solid var(--prog-border); color: var(--prog-ink); }
+  .progress-card .micro { color: var(--prog-muted); }
+  .bars { display: flex; flex-direction: column; gap: 9px; }
+  .bar-item { display: flex; flex-direction: column; gap: 4px; }
+  .bar-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11.5px; }
+  .bar-label { font-weight: 600; color: var(--prog-ink); }
+  .bar-pct { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--prog-muted); font-size: 11px; }
+  .track { width: 100%; height: 7px; border-radius: 999px; background: var(--prog-track); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+  .fill.day { background: var(--bar-day); }
+  .fill.week { background: var(--bar-week); }
+  .fill.month { background: var(--bar-month); }
+  .fill.year { background: var(--bar-year); }
+
+  .countdown {
+    background: var(--count-bg); border: 1px solid var(--count-border); color: var(--count-ink);
+    align-items: center; text-align: center;
+  }
+  .countdown .micro { color: var(--count-muted); }
+  .count-center { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .count-num { font-size: 42px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--count-ink); font-variant-numeric: tabular-nums; }
+  .count-unit { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--count-accent); }
+  .count-target { font-size: 12.5px; font-weight: 700; color: var(--count-ink); margin-top: 4px; line-height: 1.25; }
+  .count-date { font-size: 11px; font-weight: 500; color: var(--count-muted); }
+  .count-pill {
+    font-size: 11px; font-weight: 600; color: var(--count-ink);
+    background: var(--count-pill-bg); border: 1px solid var(--count-border);
+    padding: 4px 11px; border-radius: 999px; font-variant-numeric: tabular-nums;
+  }
+
+  @media (max-width: 720px) {
+    .grid { grid-template-columns: 1fr; }
+    html, body { overflow: auto; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="grid">
+    <div class="card hero">
+      <div class="hero-top">
+        <span class="micro"><span class="live-dot"></span><span id="eyebrow">NEXUS DASHBOARD</span></span>
+        <span class="clock-pill" id="clock">--:--</span>
+      </div>
+      <div class="greet-row">
+        <div class="greet" id="greeting">Olá</div>
+        <div class="date-str" id="dateStr">Carregando...</div>
+      </div>
+      <div class="quote-box">
+        <div class="quote-text" id="quoteText">“A imaginação é mais importante que o conhecimento.”</div>
+        <div class="quote-author" id="quoteAuthor">— Albert Einstein</div>
+      </div>
+    </div>
+
+    <div class="card progress-card">
+      <div class="micro">⏳ Progresso do Tempo</div>
+      <div class="bars">
+        <div class="bar-item">
+          <div class="bar-head"><span class="bar-label">Dia</span><span class="bar-pct" id="pct-day">0%</span></div>
+          <div class="track"><div class="fill day" id="bar-day" style="width:0%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span class="bar-label">Semana</span><span class="bar-pct" id="pct-week">0%</span></div>
+          <div class="track"><div class="fill week" id="bar-week" style="width:0%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span class="bar-label">Mês</span><span class="bar-pct" id="pct-month">0%</span></div>
+          <div class="track"><div class="fill month" id="bar-month" style="width:0%"></div></div>
+        </div>
+        <div class="bar-item">
+          <div class="bar-head"><span class="bar-label">Ano</span><span class="bar-pct" id="pct-year">0%</span></div>
+          <div class="track"><div class="fill year" id="bar-year" style="width:0%"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card countdown">
+      <div class="micro">🎯 Próximo Marco</div>
+      <div class="count-center">
+        <div class="count-num" id="cd-days">--</div>
+        <div class="count-unit" id="cd-unit">dias</div>
+        <div class="count-target" id="cd-title">Próximo objetivo</div>
+        <div class="count-date" id="cd-date">--</div>
+      </div>
+      <div class="count-pill" id="cd-sub">--h --m restantes</div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function readParams() {
+    const raw = (location.hash && location.hash.length > 1)
+      ? location.hash.slice(1)
+      : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
+    return new URLSearchParams(raw);
+  }
+
+  function parseTargetIso(iso) {
+    // Accepts YYYY-MM-DD (end of day) or YYYY-MM-DDTHH:MM
+    const m = /^(\d{4})-(\d{2})-(\d{2})(?:[T ](\d{2}):(\d{2}))?$/.exec(iso || '');
+    if (!m) return null;
+    const y = Number(m[1]), mo = Number(m[2]) - 1, d = Number(m[3]);
+    const h = m[4] !== undefined ? Number(m[4]) : 23;
+    const mi = m[5] !== undefined ? Number(m[5]) : 59;
+    return Date.UTC(y, mo, d, h, mi, 59);
+  }
+
+  function getParts(now, tz) {
+    const fmt = new Intl.DateTimeFormat('en-CA', {
+      timeZone: tz,
+      year: 'numeric', month: '2-digit', day: '2-digit',
+      hour: '2-digit', minute: '2-digit', second: '2-digit',
+      hour12: false
+    });
+    const map = {};
+    for (const p of fmt.formatToParts(now)) map[p.type] = p.value;
+    const h = Number(map.hour) === 24 ? 0 : Number(map.hour);
+    return {
+      year: Number(map.year), month: Number(map.month), day: Number(map.day),
+      hour: h, minute: Number(map.minute), second: Number(map.second)
+    };
+  }
+
+  function update() {
+    const params = readParams();
+    const tz = params.get('tz') || 'America/Sao_Paulo';
+    const name = params.get('name') || '';
+    const city = params.get('city') || '';
+    const eyebrow = params.get('eyebrow') || (name ? `NEXUS · ${name}` : 'NEXUS DASHBOARD');
+    const quote = params.get('quote');
+    const author = params.get('author');
+
+    document.getElementById('eyebrow').textContent = eyebrow;
+    if (quote) document.getElementById('quoteText').textContent = quote;
+    if (author) document.getElementById('quoteAuthor').textContent = author;
+
+    const now = new Date();
+    const sp = getParts(now, tz);
+
+    const prefix = sp.hour < 12 ? 'Bom dia' : sp.hour < 18 ? 'Boa tarde' : 'Boa noite';
+    document.getElementById('greeting').textContent = name ? `${prefix}, ${name}` : prefix;
+
+    const hh = String(sp.hour).padStart(2, '0');
+    const mm = String(sp.minute).padStart(2, '0');
+    document.getElementById('clock').textContent = city ? `${hh}:${mm} · ${city}` : `${hh}:${mm}`;
+
+    document.getElementById('dateStr').textContent = new Intl.DateTimeFormat('pt-BR', {
+      timeZone: tz, weekday: 'long', day: '2-digit', month: 'long', year: 'numeric'
+    }).format(now);
+
+    const localMs = Date.UTC(sp.year, sp.month - 1, sp.day, sp.hour, sp.minute, sp.second);
+    const startDay = Date.UTC(sp.year, sp.month - 1, sp.day, 0, 0, 0);
+    const dayPct = ((localMs - startDay) / 86400000) * 100;
+
+    const jsDow = new Date(Date.UTC(sp.year, sp.month - 1, sp.day)).getUTCDay();
+    const monOffset = (jsDow + 6) % 7;
+    const startWeek = startDay - monOffset * 86400000;
+    const weekPct = ((localMs - startWeek) / (7 * 86400000)) * 100;
+
+    const startMonth = Date.UTC(sp.year, sp.month - 1, 1, 0, 0, 0);
+    const nextMonth = Date.UTC(sp.year, sp.month, 1, 0, 0, 0);
+    const monthPct = ((localMs - startMonth) / (nextMonth - startMonth)) * 100;
+
+    const startYear = Date.UTC(sp.year, 0, 1, 0, 0, 0);
+    const nextYear = Date.UTC(sp.year + 1, 0, 1, 0, 0, 0);
+    const yearPct = ((localMs - startYear) / (nextYear - startYear)) * 100;
+
+    const setBar = (key, val) => {
+      const clamped = Math.max(0, Math.min(100, val));
+      document.getElementById(`bar-${key}`).style.width = `${clamped.toFixed(1)}%`;
+      document.getElementById(`pct-${key}`).textContent = `${Math.round(clamped)}%`;
+    };
+    setBar('day', dayPct);
+    setBar('week', weekPct);
+    setBar('month', monthPct);
+    setBar('year', yearPct);
+
+    const milestones = [];
+    const customTarget = parseTargetIso(params.get('target'));
+    if (customTarget) {
+      milestones.push({
+        title: params.get('title') || 'Marco',
+        label: params.get('label') || params.get('target'),
+        target: customTarget
+      });
+    }
+    milestones.push(
+      { title: `Ano Novo ${sp.year + 1}`, label: `01 jan ${sp.year + 1}`, target: Date.UTC(sp.year + 1, 0, 1, 0, 0, 0) },
+      { title: `Fim de ${sp.year}`, label: `31 dez ${sp.year}`, target: Date.UTC(sp.year, 11, 31, 23, 59, 59) }
+    );
+
+    const active = milestones.find(m => m.target > localMs) || milestones[milestones.length - 1];
+    const diffMs = Math.max(0, active.target - localMs);
+    const days = Math.floor(diffMs / 86400000);
+    const hours = Math.floor((diffMs % 86400000) / 3600000);
+    const mins = Math.floor((diffMs % 3600000) / 60000);
+
+    document.getElementById('cd-days').textContent = String(days);
+    document.getElementById('cd-unit').textContent = days === 1 ? 'dia' : 'dias';
+    document.getElementById('cd-title').textContent = active.title;
+    document.getElementById('cd-date').textContent = active.label;
+    document.getElementById('cd-sub').textContent =
+      diffMs === 0 ? 'Marco alcançado ✓' : `${String(hours).padStart(2, '0')}h ${String(mins).padStart(2, '0')}m restantes`;
+  }
+
+  window.addEventListener('hashchange', update);
+  update();
+  setInterval(update, 15000);
+</script>
+</body>
+</html>

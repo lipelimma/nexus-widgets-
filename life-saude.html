@@ -3,18 +3,26 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>NEXUS LIFE — Saúde & Hábitos</title>
+<title>NEXUS LIFE — Corpo & Mente</title>
 <style>
   :root {
     --page-bg: #ffffff;
     --water-bg: #eef5fc; --water-border: #d7e7f7; --water-ink: #25425c; --water-muted: #5f7c96;
     --water-ring-track: #d9e8f6; --water-ring: #5a9ee6; --water-pill-bg: #ffffff;
+
     --sleep-bg: #f4f1fa; --sleep-border: #e3dcf3; --sleep-ink: #3c2f59; --sleep-muted: #746794;
     --sleep-bar: #947bd3; --sleep-track: #e4ddf4;
+
     --steps-bg: #f0f7f2; --steps-border: #d8eadf; --steps-ink: #274736; --steps-muted: #5f806e;
     --steps-bar: #58ad7d; --steps-track: #d8ebe0;
+
     --energy-bg: #fdf2f0; --energy-border: #f5ddd8; --energy-ink: #5a3129; --energy-muted: #93665d;
     --energy-bar: #e3836d; --energy-track: #f4dcd7;
+
+    --read-bg: #f5f2fb; --read-border: #e3dbf4; --read-ink: #372859; --read-muted: #756598;
+    --read-accent: #947bd3; --read-track: #e4dcf5; --read-pill-bg: #ffffff;
+    --b1: #947bd3; --b2: #5a9ee6;
+
     --footer: #8e969e;
   }
   @media (prefers-color-scheme: dark) {
@@ -22,12 +30,20 @@
       --page-bg: #191919;
       --water-bg: #1d2630; --water-border: #2a3949; --water-ink: #e3f0fc; --water-muted: #93b0cb;
       --water-ring-track: #29394a; --water-ring: #6db3f2; --water-pill-bg: #161e26;
+
       --sleep-bg: #242030; --sleep-border: #352e47; --sleep-ink: #ece6fa; --sleep-muted: #aba0c7;
       --sleep-bar: #b29ce8; --sleep-track: #342d47;
+
       --steps-bg: #1d2922; --steps-border: #2b3f33; --steps-ink: #e4f5eb; --steps-muted: #93b5a1;
       --steps-bar: #72c494; --steps-track: #2a3e32;
+
       --energy-bg: #2e211f; --energy-border: #45302c; --energy-ink: #fae9e6; --energy-muted: #c79e96;
       --energy-bar: #ee9782; --energy-track: #442f2b;
+
+      --read-bg: #231f2f; --read-border: #362e4b; --read-ink: #efe9fc; --read-muted: #aea0cc;
+      --read-accent: #b29ce8; --read-track: #342c48; --read-pill-bg: #1b1725;
+      --b1: #b29ce8; --b2: #6db3f2;
+
       --footer: #787d82;
     }
   }
@@ -40,29 +56,33 @@
     overflow: hidden;
   }
   .shell { width: 100%; padding: 6px; display: flex; flex-direction: column; gap: 8px; }
-  .grid { display: grid; grid-template-columns: 1.05fr 1.95fr; gap: 12px; align-items: stretch; }
+  .grid { display: grid; grid-template-columns: 0.95fr 1.45fr 1.15fr; gap: 12px; align-items: stretch; }
+  .micro { font-size: 10px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
+
+  /* Col 1: Water */
   .water-card {
     background: var(--water-bg); border: 1px solid var(--water-border); border-radius: 18px;
-    padding: 16px 18px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 15px 16px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 8px;
   }
-  .micro { font-size: 10.5px; font-weight: 700; letter-spacing: 0.11em; text-transform: uppercase; }
   .water-card .micro { color: var(--water-muted); }
-  .ring-wrap { position: relative; width: 132px; height: 132px; display: flex; align-items: center; justify-content: center; }
-  .ring-wrap svg { width: 132px; height: 132px; transform: rotate(-90deg); }
+  .ring-wrap { position: relative; width: 126px; height: 126px; display: flex; align-items: center; justify-content: center; }
+  .ring-wrap svg { width: 126px; height: 126px; transform: rotate(-90deg); }
   .ring-track { fill: none; stroke: var(--water-ring-track); stroke-width: 10; }
   .ring-fill { fill: none; stroke: var(--water-ring); stroke-width: 10; stroke-linecap: round; stroke-dasharray: 339.292; stroke-dashoffset: 339.292; transition: stroke-dashoffset 0.5s ease; }
   .ring-center { position: absolute; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 1px; }
-  .ring-val { font-size: 27px; font-weight: 750; letter-spacing: -0.03em; color: var(--water-ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
+  .ring-val { font-size: 26px; font-weight: 750; letter-spacing: -0.03em; color: var(--water-ink); line-height: 1.05; font-variant-numeric: tabular-nums; }
   .ring-goal { font-size: 11px; font-weight: 600; color: var(--water-muted); }
   .ring-pct { font-size: 10.5px; font-weight: 700; color: var(--water-ring); margin-top: 2px; }
-  .water-pill { font-size: 11.5px; font-weight: 600; color: var(--water-ink); background: var(--water-pill-bg); border: 1px solid var(--water-border); padding: 5px 12px; border-radius: 999px; }
-  .stats-col { display: flex; flex-direction: column; gap: 10px; justify-content: space-between; }
-  .stat-card { flex: 1; border-radius: 16px; padding: 13px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px; }
+  .water-pill { font-size: 11px; font-weight: 600; color: var(--water-ink); background: var(--water-pill-bg); border: 1px solid var(--water-border); padding: 4px 11px; border-radius: 999px; white-space: nowrap; }
+
+  /* Col 2: Vitals 7d */
+  .stats-col { display: flex; flex-direction: column; gap: 9px; justify-content: space-between; min-width: 0; }
+  .stat-card { flex: 1; border-radius: 16px; padding: 12px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; }
   .stat-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
   .stat-main { display: flex; align-items: baseline; gap: 8px; }
-  .stat-val { font-size: 22px; font-weight: 750; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1; }
-  .stat-sub { font-size: 11.5px; font-weight: 500; }
-  .bar-track { width: 100%; height: 6px; border-radius: 999px; overflow: hidden; }
+  .stat-val { font-size: 21px; font-weight: 750; letter-spacing: -0.025em; font-variant-numeric: tabular-nums; line-height: 1; }
+  .stat-sub { font-size: 11px; font-weight: 500; }
+  .bar-track { width: 100%; height: 5.5px; border-radius: 999px; overflow: hidden; }
   .bar-fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
   .sleep { background: var(--sleep-bg); border: 1px solid var(--sleep-border); color: var(--sleep-ink); }
   .sleep .micro, .sleep .stat-sub { color: var(--sleep-muted); }
@@ -76,13 +96,45 @@
   .energy .micro, .energy .stat-sub { color: var(--energy-muted); }
   .energy .bar-track { background: var(--energy-track); }
   .energy .bar-fill { background: var(--energy-bar); }
+
+  /* Col 3: Reading Pulse (NEXUS LIBRARY) */
+  .read-card {
+    background: var(--read-bg); border: 1px solid var(--read-border); border-radius: 18px;
+    padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    min-width: 0; color: var(--read-ink);
+  }
+  .read-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .read-card .micro { color: var(--read-muted); }
+  .read-badge {
+    font-size: 10px; font-weight: 700; color: var(--read-ink);
+    background: var(--read-pill-bg); border: 1px solid var(--read-border);
+    padding: 2.5px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+  }
+  .read-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .rkpi {
+    background: var(--read-pill-bg); border: 1px solid var(--read-border); border-radius: 12px;
+    padding: 9px 10px; display: flex; flex-direction: column; gap: 2px;
+  }
+  .rkpi-val { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; color: var(--read-ink); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .rkpi-lbl { font-size: 10px; font-weight: 600; color: var(--read-muted); }
+  .books { display: flex; flex-direction: column; gap: 8px; }
+  .book { display: flex; flex-direction: column; gap: 3.5px; min-width: 0; }
+  .book-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
+  .book-title { font-size: 11.5px; font-weight: 650; color: var(--read-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book-meta { font-size: 10px; font-weight: 650; color: var(--read-muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  .btrack { width: 100%; height: 5.5px; border-radius: 999px; background: var(--read-track); overflow: hidden; }
+  .bfill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
+  .bfill.c0 { background: var(--b1); }
+  .bfill.c1 { background: var(--b2); }
+
   .footer { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--footer); padding: 0 6px; }
-  @media (max-width: 560px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
+  @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
 </style>
 </head>
 <body>
 <div class="shell">
   <div class="grid">
+    <!-- 1. Água -->
     <div class="water-card">
       <div class="micro" id="water-title">💧 Água · Hoje</div>
       <div class="ring-wrap">
@@ -98,6 +150,8 @@
       </div>
       <div class="water-pill" id="water-pill">Faltam 3.000 ml</div>
     </div>
+
+    <!-- 2. Médias 7d -->
     <div class="stats-col">
       <div class="stat-card sleep">
         <div class="stat-top"><span class="micro">😴 Sono · Média 7d</span><span class="stat-sub" id="sleep-meta">Ref. 8h · 0 dias</span></div>
@@ -115,8 +169,29 @@
         <div class="bar-track"><div class="bar-fill" id="energy-bar" style="width:0%"></div></div>
       </div>
     </div>
+
+    <!-- 3. Leitura (NEXUS LIBRARY) -->
+    <div class="read-card">
+      <div class="read-top">
+        <span class="micro" id="read-title">📚 Leitura · 2026</span>
+        <span class="read-badge" id="read-streak">0/7 dias</span>
+      </div>
+      <div class="read-kpis">
+        <div class="rkpi">
+          <div class="rkpi-val" id="read-goal">--</div>
+          <div class="rkpi-lbl" id="read-goal-lbl">Meta anual</div>
+        </div>
+        <div class="rkpi">
+          <div class="rkpi-val" id="read-p7">--</div>
+          <div class="rkpi-lbl">Páginas · 7d</div>
+        </div>
+      </div>
+      <div class="books" id="books-wrap">
+        <div class="book-meta">Aguardando sincronização</div>
+      </div>
+    </div>
   </div>
-  <div class="footer"><span>NEXUS LIFE · Saúde &amp; Hábitos</span><span id="sync-label">Aguardando dados</span></div>
+  <div class="footer"><span>NEXUS LIFE · Vitals &amp; Leitura</span><span id="sync-label">Aguardando sincronização</span></div>
 </div>
 
 <script>
@@ -174,8 +249,57 @@
 
     const energyPct = Math.max(0, Math.min(100, Math.round((energy / 1000) * 100)));
     document.getElementById('energy-meta').textContent = `${energyDays} ${energyDays === 1 ? 'dia confirmado' : 'dias confirmados'}`;
-    document.getElementById('energy-val').textContent = energyDays ? `${fmtInt(energy)} cal` : '--';
+    document.getElementById('energy-val').textContent = energyDays ? `${fmtInt(energy)}` : '--';
     document.getElementById('energy-bar').style.width = `${energyPct}%`;
+
+    // Reading column
+    const ry = p.get('ry') || String(new Date().getFullYear());
+    const rb = p.get('rb');
+    const rg = p.get('rg');
+    const p7 = p.get('p7');
+    const d7 = p.get('d7');
+
+    document.getElementById('read-title').textContent = `📚 Leitura · ${ry}`;
+    document.getElementById('read-streak').textContent = d7 !== null ? `${d7}/7 dias` : 'NEXUS LIBRARY';
+    if (rb !== null && rg !== null) {
+      const rbn = Math.round(Number(rb)), rgn = Math.round(Number(rg));
+      const rpct = rgn > 0 ? Math.round((rbn / rgn) * 100) : 0;
+      document.getElementById('read-goal').textContent = `${rbn}/${rgn}`;
+      document.getElementById('read-goal-lbl').textContent = rbn >= rgn ? `Meta batida (${rpct}%) ✓` : `${rpct}% da meta`;
+    } else {
+      document.getElementById('read-goal').textContent = '--';
+      document.getElementById('read-goal-lbl').textContent = 'Meta anual';
+    }
+    document.getElementById('read-p7').textContent = p7 !== null ? `${fmtInt(Number(p7))} p.` : '--';
+
+    const booksRaw = (p.get('b') || '').trim();
+    const wrap = document.getElementById('books-wrap');
+    wrap.innerHTML = '';
+    if (!booksRaw) {
+      const empty = document.createElement('div');
+      empty.className = 'book-meta';
+      empty.textContent = 'Atualizado no próximo FULL SYNC';
+      wrap.appendChild(empty);
+    } else {
+      booksRaw.split('|').slice(0, 2).forEach((entry, idx) => {
+        const [title, curS, totS] = entry.split('~');
+        if (!title) return;
+        const cur = Math.max(0, Number(curS) || 0);
+        const tot = Math.max(0, Number(totS) || 0);
+        const bp = tot > 0 ? Math.max(0, Math.min(100, Math.round((cur / tot) * 100))) : 0;
+
+        const el = document.createElement('div');
+        el.className = 'book';
+        el.innerHTML = `
+          <div class="book-row">
+            <span class="book-title" title="${title.replace(/"/g, '&quot;')}">${title}</span>
+            <span class="book-meta">${bp}%</span>
+          </div>
+          <div class="btrack"><div class="bfill c${idx % 2}" style="width:${bp}%"></div></div>
+        `;
+        wrap.appendChild(el);
+      });
+    }
 
     document.getElementById('sync-label').textContent = full ? `Sincronizado em ${full}` : 'Aguardando sincronização';
   }

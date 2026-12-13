@@ -15,6 +15,7 @@
     --hero-quote: #3b3552;
     --hero-pill-bg: #ffffff;
     --hero-accent: #4eab78;
+    --pomo-active: #e06d7d;
 
     --wx-bg: #eef7f5;
     --wx-border: #d5eae5;
@@ -43,6 +44,11 @@
     --count-muted: #946154;
     --count-accent: #e3836d;
     --count-pill-bg: #ffffff;
+
+    --pulse-bg: #f6f7fa;
+    --pulse-border: #e6e8f0;
+    --pulse-ink: #384052;
+    --pulse-muted: #788296;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -56,6 +62,7 @@
       --hero-quote: #ded8f0;
       --hero-pill-bg: #1a1821;
       --hero-accent: #6ac490;
+      --pomo-active: #eb8593;
 
       --wx-bg: #1b2726;
       --wx-border: #2a3d3b;
@@ -84,6 +91,11 @@
       --count-muted: #c99d91;
       --count-accent: #ee9782;
       --count-pill-bg: #221917;
+
+      --pulse-bg: #202126;
+      --pulse-border: #2e3038;
+      --pulse-ink: #dfe3ec;
+      --pulse-muted: #8b92a3;
     }
   }
 
@@ -97,22 +109,22 @@
     overflow: hidden;
   }
 
-  .shell { width: 100%; padding: 4px; }
+  .shell { width: 100%; padding: 4px; display: flex; flex-direction: column; gap: 8px; }
 
   .grid {
     display: grid;
-    grid-template-columns: 1.15fr 1.38fr 0.92fr 0.72fr;
+    grid-template-columns: 1.18fr 1.35fr 0.92fr 0.72fr;
     gap: 11px;
     align-items: stretch;
   }
 
   .card {
     border-radius: 18px;
-    padding: 15px 16px;
+    padding: 14px 16px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 10px;
+    gap: 9px;
     min-width: 0;
   }
 
@@ -128,43 +140,56 @@
 
   /* 1. Hero card */
   .hero { background: var(--hero-bg); border: 1px solid var(--hero-border); color: var(--hero-ink); }
-  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .hero-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; }
   .hero .micro { color: var(--hero-muted); }
   .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--hero-accent); display: inline-block; flex-shrink: 0; }
-  .clock-pill {
-    font-size: 11px; font-weight: 650; color: var(--hero-ink);
+  .hero-pills { display: flex; align-items: center; gap: 6px; }
+  .clock-pill, .pomo-btn {
+    font-size: 10.8px; font-weight: 650; color: var(--hero-ink);
     background: var(--hero-pill-bg); border: 1px solid var(--hero-border);
     padding: 3px 9px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .greet-row { display: flex; flex-direction: column; gap: 2px; }
-  .greet { font-size: 19px; font-weight: 750; letter-spacing: -0.025em; color: var(--hero-ink); line-height: 1.15; }
-  .date-str { font-size: 11.5px; font-weight: 500; color: var(--hero-muted); text-transform: capitalize; }
-  .quote-box { border-left: 2.5px solid var(--bar-month); padding-left: 10px; display: flex; flex-direction: column; gap: 2px; }
-  .quote-text { font-size: 12px; line-height: 1.38; font-style: italic; font-weight: 500; color: var(--hero-quote); }
-  .quote-author { font-size: 10px; font-weight: 600; color: var(--hero-muted); }
+  .pomo-btn { cursor: pointer; font-family: inherit; transition: border-color 0.2s ease, color 0.2s ease; }
+  .pomo-btn:hover { opacity: 0.85; }
+  .pomo-btn.running { border-color: var(--pomo-active); color: var(--pomo-active); }
+  .pomo-btn.done { border-color: var(--hero-accent); color: var(--hero-accent); }
 
-  /* 2. Weather card (embedded between greeting and progress) */
+  .greet-row { display: flex; flex-direction: column; gap: 2px; }
+  .greet { font-size: 18.5px; font-weight: 750; letter-spacing: -0.025em; color: var(--hero-ink); line-height: 1.15; }
+  .date-str { font-size: 11.2px; font-weight: 500; color: var(--hero-muted); text-transform: capitalize; }
+  .quote-wrap { display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+  .quote-box { border-left: 2.5px solid var(--bar-month); padding-left: 10px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .quote-text { font-size: 11.8px; line-height: 1.36; font-style: italic; font-weight: 500; color: var(--hero-quote); }
+  .quote-author { font-size: 10px; font-weight: 600; color: var(--hero-muted); }
+  .quote-next {
+    border: 1px solid var(--hero-border); background: var(--hero-pill-bg); color: var(--hero-muted);
+    width: 22px; height: 22px; border-radius: 999px; font-size: 10px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .quote-next:hover { opacity: 0.8; }
+
+  /* 2. Weather card */
   .wx-card { background: var(--wx-bg); border: 1px solid var(--wx-border); color: var(--wx-ink); }
   .wx-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .wx-card .micro { color: var(--wx-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .wx-now {
-    display: flex; align-items: center; gap: 8px;
+    display: flex; align-items: center; gap: 7px;
     background: var(--wx-tile-bg); border: 1px solid var(--wx-border);
     padding: 3px 9px; border-radius: 999px; flex-shrink: 0;
   }
-  .wx-now-temp { font-size: 13px; font-weight: 800; color: var(--wx-ink); font-variant-numeric: tabular-nums; }
+  .wx-now-temp { font-size: 12.5px; font-weight: 800; color: var(--wx-ink); font-variant-numeric: tabular-nums; }
   .wx-now-desc { font-size: 10.5px; font-weight: 600; color: var(--wx-muted); white-space: nowrap; }
   .wx-days { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
   .wx-day {
     background: var(--wx-tile-bg); border: 1px solid var(--wx-border); border-radius: 12px;
-    padding: 8px 5px; display: flex; flex-direction: column; align-items: center;
+    padding: 8px 4px; display: flex; flex-direction: column; align-items: center;
     justify-content: space-between; gap: 4px; text-align: center; min-width: 0;
   }
   .wx-wd { font-size: 10px; font-weight: 750; text-transform: uppercase; letter-spacing: 0.05em; color: var(--wx-ink); }
-  .wx-ic { width: 26px; height: 26px; }
-  .wx-t { font-size: 11.5px; font-weight: 750; color: var(--wx-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
-  .wx-t span { font-size: 10px; font-weight: 550; color: var(--wx-muted); margin-left: 2px; }
-  .wx-r { font-size: 10px; font-weight: 700; color: var(--wx-rain); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wx-ic { width: 25px; height: 25px; }
+  .wx-t { font-size: 11.2px; font-weight: 750; color: var(--wx-ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .wx-t span { font-size: 9.8px; font-weight: 550; color: var(--wx-muted); margin-left: 2px; }
+  .wx-r { font-size: 9.8px; font-weight: 700; color: var(--wx-rain); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
   /* 3. Progress card */
   .progress-card { background: var(--prog-bg); border: 1px solid var(--prog-border); color: var(--prog-ink); }
@@ -174,7 +199,7 @@
   .bar-head { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; }
   .bar-label { font-weight: 600; color: var(--prog-ink); }
   .bar-pct { font-weight: 700; font-variant-numeric: tabular-nums; color: var(--prog-muted); font-size: 10.5px; }
-  .track { width: 100%; height: 6.5px; border-radius: 999px; background: var(--prog-track); overflow: hidden; }
+  .track { width: 100%; height: 6px; border-radius: 999px; background: var(--prog-track); overflow: hidden; }
   .fill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
   .fill.day { background: var(--bar-day); }
   .fill.week { background: var(--bar-week); }
@@ -188,15 +213,26 @@
   }
   .countdown .micro { color: var(--count-muted); }
   .count-center { display: flex; flex-direction: column; align-items: center; gap: 2px; }
-  .count-num { font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--count-ink); font-variant-numeric: tabular-nums; }
-  .count-unit { font-size: 10.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--count-accent); }
-  .count-target { font-size: 12px; font-weight: 700; color: var(--count-ink); margin-top: 3px; line-height: 1.2; }
-  .count-date { font-size: 10.5px; font-weight: 500; color: var(--count-muted); }
+  .count-num { font-size: 36px; font-weight: 800; letter-spacing: -0.04em; line-height: 1; color: var(--count-ink); font-variant-numeric: tabular-nums; }
+  .count-unit { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--count-accent); }
+  .count-target { font-size: 11.8px; font-weight: 700; color: var(--count-ink); margin-top: 2px; line-height: 1.2; }
+  .count-date { font-size: 10.2px; font-weight: 500; color: var(--count-muted); }
   .count-pill {
-    font-size: 10.5px; font-weight: 600; color: var(--count-ink);
+    font-size: 10.2px; font-weight: 600; color: var(--count-ink);
     background: var(--count-pill-bg); border: 1px solid var(--count-border);
-    padding: 4px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
+    padding: 3.5px 10px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
+
+  /* 5. Daily Pulse Footer Strip */
+  .pulse-bar {
+    background: var(--pulse-bg); border: 1px solid var(--pulse-border); border-radius: 12px;
+    padding: 7px 14px; display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; font-size: 11px;
+  }
+  .pulse-items { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; color: var(--pulse-ink); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .pulse-item { display: inline-flex; align-items: center; gap: 5px; }
+  .pulse-item small { color: var(--pulse-muted); font-weight: 550; }
+  .pulse-sync { font-size: 10.2px; color: var(--pulse-muted); white-space: nowrap; }
 
   @media (max-width: 960px) {
     .grid { grid-template-columns: 1fr 1fr; }
@@ -210,19 +246,25 @@
 <body>
 <div class="shell">
   <div class="grid">
-    <!-- 1. Editorial Hero -->
+    <!-- 1. Editorial Hero + Pomodoro + Rotating Quote -->
     <div class="card hero">
       <div class="hero-top">
         <span class="micro"><span class="live-dot"></span><span id="eyebrow">NEXUS DASHBOARD</span></span>
-        <span class="clock-pill" id="clock">--:--</span>
+        <div class="hero-pills">
+          <button class="pomo-btn" id="pomo-btn" type="button" title="Clique: iniciar/pausar 25 min · Duplo clique: zerar">🍅 25:00</button>
+          <span class="clock-pill" id="clock">--:--</span>
+        </div>
       </div>
       <div class="greet-row">
         <div class="greet" id="greeting">Olá</div>
         <div class="date-str" id="dateStr">Carregando...</div>
       </div>
-      <div class="quote-box">
-        <div class="quote-text" id="quoteText">“A imaginação é mais importante que o conhecimento.”</div>
-        <div class="quote-author" id="quoteAuthor">— Albert Einstein</div>
+      <div class="quote-wrap">
+        <div class="quote-box">
+          <div class="quote-text" id="quoteText">“A imaginação é mais importante que o conhecimento.”</div>
+          <div class="quote-author" id="quoteAuthor">— Albert Einstein</div>
+        </div>
+        <button class="quote-next" id="quote-next" type="button" title="Próxima frase">✦</button>
       </div>
     </div>
 
@@ -278,14 +320,40 @@
       <div class="count-pill" id="cd-sub">--h --m restantes</div>
     </div>
   </div>
+
+  <!-- 5. Daily Pulse Strip -->
+  <div class="pulse-bar" id="pulse-bar">
+    <div class="pulse-items">
+      <span class="pulse-item">💧 <span id="p-water">--</span> <small>água hoje</small></span>
+      <span class="pulse-item">📚 <span id="p-lessons">--</span> <small>aulas no mês</small></span>
+      <span class="pulse-item">📖 <span id="p-pages">--</span> <small>págs · 7d</small></span>
+      <span class="pulse-item">🔔 <span id="p-rem">--</span> <small>lembretes</small></span>
+    </div>
+    <span class="pulse-sync" id="p-sync">Pulso do dia</span>
+  </div>
 </div>
 
 <script>
+  const QUOTES = [
+    { q: '“A imaginação é mais importante que o conhecimento.”', a: '— Albert Einstein' },
+    { q: '“Aprender é criar conexões — e voltar a percorrê-las com novos olhos.”', a: '— Nexus Neurolearning' },
+    { q: '“A reader lives a thousand lives before he dies.”', a: '— George R.R. Martin' },
+    { q: '“Keep going — cada página escrita faz crescer novas raízes.”', a: '— Diário · Teacher Fe' },
+    { q: '“Ensinar não é transferir conhecimento, mas criar as possibilidades para a sua produção.”', a: '— Paulo Freire' },
+    { q: '“Em algum lugar, alguma coisa incrível está esperando para ser descoberta.”', a: '— Carl Sagan' },
+    { q: '“A curiosidade é a bússola mais fiel de quem nunca para de aprender.”', a: '— Physics Rebuild' }
+  ];
+  let quoteOffset = 0;
+
   function readParams() {
     const raw = (location.hash && location.hash.length > 1)
       ? location.hash.slice(1)
       : (location.search && location.search.length > 1 ? location.search.slice(1) : '');
     return new URLSearchParams(raw);
+  }
+
+  function fmtInt(n) {
+    return Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
   }
 
   function parseTargetIso(iso) {
@@ -312,6 +380,67 @@
       hour: h, minute: Number(map.minute), second: Number(map.second)
     };
   }
+
+  function renderQuote(sp, params) {
+    const customQ = params.get('quote');
+    if (customQ) {
+      document.getElementById('quoteText').textContent = customQ;
+      document.getElementById('quoteAuthor').textContent = params.get('author') || '';
+      return;
+    }
+    const dayOfYear = Math.floor((Date.UTC(sp.year, sp.month - 1, sp.day) - Date.UTC(sp.year, 0, 1)) / 86400000);
+    const idx = (dayOfYear + quoteOffset) % QUOTES.length;
+    document.getElementById('quoteText').textContent = QUOTES[idx].q;
+    document.getElementById('quoteAuthor').textContent = QUOTES[idx].a;
+  }
+
+  /* Pomodoro 25 min */
+  let pomoSecs = 25 * 60;
+  let pomoTimer = null;
+  const pomoBtn = document.getElementById('pomo-btn');
+  function paintPomo() {
+    const m = String(Math.floor(pomoSecs / 60)).padStart(2, '0');
+    const s = String(pomoSecs % 60).padStart(2, '0');
+    pomoBtn.textContent = pomoSecs === 0 ? '✓ Foco!' : `🍅 ${m}:${s}`;
+  }
+  pomoBtn.addEventListener('click', () => {
+    if (pomoSecs === 0) {
+      pomoSecs = 25 * 60;
+      pomoBtn.classList.remove('done', 'running');
+      paintPomo();
+      return;
+    }
+    if (pomoTimer) {
+      clearInterval(pomoTimer);
+      pomoTimer = null;
+      pomoBtn.classList.remove('running');
+    } else {
+      pomoBtn.classList.add('running');
+      pomoTimer = setInterval(() => {
+        if (pomoSecs > 0) {
+          pomoSecs--;
+          paintPomo();
+        }
+        if (pomoSecs === 0) {
+          clearInterval(pomoTimer);
+          pomoTimer = null;
+          pomoBtn.classList.remove('running');
+          pomoBtn.classList.add('done');
+        }
+      }, 1000);
+    }
+  });
+  pomoBtn.addEventListener('dblclick', () => {
+    if (pomoTimer) { clearInterval(pomoTimer); pomoTimer = null; }
+    pomoSecs = 25 * 60;
+    pomoBtn.classList.remove('running', 'done');
+    paintPomo();
+  });
+
+  document.getElementById('quote-next').addEventListener('click', () => {
+    quoteOffset = (quoteOffset + 1) % QUOTES.length;
+    update();
+  });
 
   function wmoInfo(code, isDay = 1) {
     if (code === 0) return { label: isDay ? 'Limpo' : 'Noite limpa', icon: isDay ? 'sun' : 'moon' };
@@ -389,15 +518,12 @@
     const name = params.get('name') || '';
     const city = params.get('city') || '';
     const eyebrow = params.get('eyebrow') || (name ? `NEXUS · ${name}` : 'NEXUS DASHBOARD');
-    const quote = params.get('quote');
-    const author = params.get('author');
 
     document.getElementById('eyebrow').textContent = eyebrow;
-    if (quote) document.getElementById('quoteText').textContent = quote;
-    if (author) document.getElementById('quoteAuthor').textContent = author;
 
     const now = new Date();
     const sp = getParts(now, tz);
+    renderQuote(sp, params);
 
     const prefix = sp.hour < 12 ? 'Bom dia' : sp.hour < 18 ? 'Boa tarde' : 'Boa noite';
     document.getElementById('greeting').textContent = name ? `${prefix}, ${name}` : prefix;
@@ -463,9 +589,26 @@
     document.getElementById('cd-date').textContent = active.label;
     document.getElementById('cd-sub').textContent =
       diffMs === 0 ? 'Marco alcançado ✓' : `${String(hours).padStart(2,'0')}h ${String(mins).padStart(2,'0')}m restantes`;
+
+    // Pulse bar
+    const w = params.get('w');
+    const wg = params.get('wg') || '3000';
+    const lg = params.get('lg');
+    const lt = params.get('lt');
+    const p7 = params.get('p7');
+    const d7 = params.get('d7');
+    const rem = params.get('rem');
+    const full = params.get('full');
+
+    document.getElementById('p-water').textContent = w !== null ? `${fmtInt(Number(w))}/${fmtInt(Number(wg))} ml` : '--';
+    document.getElementById('p-lessons').textContent = (lg !== null && lt !== null) ? `${lg}/${lt}` : '--';
+    document.getElementById('p-pages').textContent = p7 !== null ? (d7 ? `${fmtInt(Number(p7))} (${d7}/7d)` : fmtInt(Number(p7))) : '--';
+    document.getElementById('p-rem').textContent = rem !== null ? rem : '—';
+    document.getElementById('p-sync').textContent = full ? `Sincronizado em ${full}` : 'Pulso do dia · FULL SYNC';
   }
 
   window.addEventListener('hashchange', () => { update(); loadWeather(); });
+  paintPomo();
   update();
   loadWeather();
   setInterval(update, 15000);

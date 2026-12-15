@@ -21,7 +21,7 @@
 
     --read-bg: #f5f2fb; --read-border: #e3dbf4; --read-ink: #372859; --read-muted: #756598;
     --read-accent: #947bd3; --read-track: #e4dcf5; --read-pill-bg: #ffffff;
-    --b1: #947bd3; --b2: #5a9ee6;
+    --b1: #947bd3; --b2: #5a9ee6; --b3: #58ad7d; --b4: #e3836d;
 
     --footer: #8e969e;
   }
@@ -42,7 +42,7 @@
 
       --read-bg: #231f2f; --read-border: #362e4b; --read-ink: #efe9fc; --read-muted: #aea0cc;
       --read-accent: #b29ce8; --read-track: #342c48; --read-pill-bg: #1b1725;
-      --b1: #b29ce8; --b2: #6db3f2;
+      --b1: #b29ce8; --b2: #6db3f2; --b3: #72c494; --b4: #ee9782;
 
       --footer: #787d82;
     }
@@ -100,7 +100,7 @@
   /* Col 3: Reading Pulse (NEXUS LIBRARY) */
   .read-card {
     background: var(--read-bg); border: 1px solid var(--read-border); border-radius: 18px;
-    padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    padding: 13px 15px; display: flex; flex-direction: column; justify-content: space-between; gap: 7px;
     min-width: 0; color: var(--read-ink);
   }
   .read-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -110,22 +110,24 @@
     background: var(--read-pill-bg); border: 1px solid var(--read-border);
     padding: 2.5px 8px; border-radius: 999px; font-variant-numeric: tabular-nums; white-space: nowrap;
   }
-  .read-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .read-kpis { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
   .rkpi {
-    background: var(--read-pill-bg); border: 1px solid var(--read-border); border-radius: 12px;
-    padding: 9px 10px; display: flex; flex-direction: column; gap: 2px;
+    background: var(--read-pill-bg); border: 1px solid var(--read-border); border-radius: 11px;
+    padding: 7px 10px; display: flex; flex-direction: column; gap: 1px;
   }
-  .rkpi-val { font-size: 18px; font-weight: 800; letter-spacing: -0.025em; color: var(--read-ink); font-variant-numeric: tabular-nums; line-height: 1.05; }
-  .rkpi-lbl { font-size: 10px; font-weight: 600; color: var(--read-muted); }
-  .books { display: flex; flex-direction: column; gap: 8px; }
-  .book { display: flex; flex-direction: column; gap: 3.5px; min-width: 0; }
+  .rkpi-val { font-size: 17px; font-weight: 800; letter-spacing: -0.025em; color: var(--read-ink); font-variant-numeric: tabular-nums; line-height: 1.05; }
+  .rkpi-lbl { font-size: 9.5px; font-weight: 600; color: var(--read-muted); }
+  .books { display: flex; flex-direction: column; gap: 5px; }
+  .book { display: flex; flex-direction: column; gap: 2.5px; min-width: 0; }
   .book-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; min-width: 0; }
-  .book-title { font-size: 11.5px; font-weight: 650; color: var(--read-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .book-meta { font-size: 10px; font-weight: 650; color: var(--read-muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
-  .btrack { width: 100%; height: 5.5px; border-radius: 999px; background: var(--read-track); overflow: hidden; }
+  .book-title { font-size: 11px; font-weight: 650; color: var(--read-ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .book-meta { font-size: 9.5px; font-weight: 650; color: var(--read-muted); font-variant-numeric: tabular-nums; white-space: nowrap; flex-shrink: 0; }
+  .btrack { width: 100%; height: 4.5px; border-radius: 999px; background: var(--read-track); overflow: hidden; }
   .bfill { height: 100%; border-radius: 999px; transition: width 0.5s ease; }
   .bfill.c0 { background: var(--b1); }
   .bfill.c1 { background: var(--b2); }
+  .bfill.c2 { background: var(--b3); }
+  .bfill.c3 { background: var(--b4); }
 
   .footer { display: flex; justify-content: space-between; font-size: 10.5px; color: var(--footer); padding: 0 6px; }
   @media (max-width: 760px) { .grid { grid-template-columns: 1fr; } html, body { overflow: auto; } }
@@ -281,7 +283,7 @@
       empty.textContent = 'Atualizado no próximo FULL SYNC';
       wrap.appendChild(empty);
     } else {
-      booksRaw.split('|').slice(0, 2).forEach((entry, idx) => {
+      booksRaw.split('|').slice(0, 4).forEach((entry, idx) => {
         const [title, curS, totS] = entry.split('~');
         if (!title) return;
         const cur = Math.max(0, Number(curS) || 0);
@@ -295,7 +297,7 @@
             <span class="book-title" title="${title.replace(/"/g, '&quot;')}">${title}</span>
             <span class="book-meta">${bp}%</span>
           </div>
-          <div class="btrack"><div class="bfill c${idx % 2}" style="width:${bp}%"></div></div>
+          <div class="btrack"><div class="bfill c${idx % 4}" style="width:${bp}%"></div></div>
         `;
         wrap.appendChild(el);
       });
